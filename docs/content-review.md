@@ -9,7 +9,7 @@ The user's instruction governs the implementation: preserve the approved mockup 
 - Client ODT: About, story, values, approach, market entry, go-to-market, partner search, channel sales, activation, water and solid waste copy.
 - New editorial copy: application consultancy, training, aftersales and solar; bioenergy and hydrogen adapted into distinct pages from the combined supplied draft. Deliverables and processes are proposed descriptions, requiring commercial review.
 
-The original homepage's seven visual cards remain intact. Business development links to the services overview as the umbrella offer. Sales & marketing leads to market activation; partner & customer search leads to partner search. Market entry is available through the hero story, Services overview and menu. Both planning services have distinct full pages.
+The current homepage and Services overview present eight services across three stages: Find your route, Build your presence and Support delivery. Each service has its own detail page. The production homepage uses the Cleantech Growth desktop orbit and its matching mobile photo carousel. Historical concepts and Classic pages are excluded from this repository's current source tree.
 
 ## Before launch
 
@@ -22,4 +22,4 @@ The original homepage's seven visual cards remain intact. Business development l
 - Supply an approved privacy notice before enabling online submissions.
 - Replace illustrative external imagery when approved assets are available. Images, world map and Google Fonts currently load from their original providers.
 
-No publication or external messages were sent by this implementation.
+This repository publishes independently to `https://samithw.github.io/nordiska2-review/`. The original `nordiska2` repository and deployment are preserved.
