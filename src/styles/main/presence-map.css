@@ -22,3 +22,17 @@
 .presence-map-caption a:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
 @media(max-width:760px){.presence-map-heading{font-size:10px;gap:15px;align-items:start}.presence-map-heading>span{max-width:50%}.presence-map-caption{font-size:8px}.presence-pin-art{transform:scale(1.4)}.presence-marker text{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.presence-pin{transition:none}}
+
+/* Preserve readable labels instead of shrinking the entire network to phone width. */
+.presence-map-swipe-hint{display:none}
+.presence-map-frame:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+@media(max-width:760px){
+ .presence-map-swipe-hint{display:block;margin:14px 0 8px;font-size:13px;line-height:1.5;color:#58708c}
+ .presence-map-frame{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#2856a3 #dce5f0;padding-bottom:12px}
+ .presence-map{min-width:750px}
+ .presence-map-caption{font-size:11px}
+}
+
+.presence-map-frame.is-pannable{cursor:grab;user-select:none}
+.presence-map-frame.is-pannable .presence-marker{cursor:grab}
+.presence-map-frame.is-dragging,.presence-map-frame.is-dragging *{cursor:grabbing}

@@ -1,14 +1,14 @@
 import { withBase } from '../../utils/paths';
 import services from '../../data/services.json';
 import industries from '../../data/industries.json';
+import { locations } from '../../data/locations';
 const $ = s => document.querySelector(s);
 const buttons = [];
-const countries = ['Finland','Malaysia','India','Vietnam','Philippines','UAE'];
 const menus = {
   about: {title:'Who we are',copy:'We take Nordic cleantech global. Nordiska Solutions turns regional innovation into international commercial impact.',links:[['About Nordiska','/about/'],['Our story','/about/#our-story'],['How we work','/about/#approach'],['Our values','/about/#values']],feature:['Explore our expertise →','/services/']},
   services: {title:'What we do',copy:'From research-driven market entry strategies to hands-on execution, we turn global ambitions into actionable growth plans.',links:[['All services','/services/'],...services.map(s=>[s.name,`/services/${s.slug}/`])],feature:['Explore market entry →','/services/market-entry-strategy/']},
   industries: {title:'Industries we serve',copy:'Specialized expertise for a sustainable future. We connect cleantech innovators with the markets, partners and projects that need them.',links:[['All industries','/industries/'],...industries.map(s=>[s.name,`/industries/${s.slug}/`])],feature:['Explore water & wastewater →','/industries/water-wastewater/']},
-  locations: {title:'Our locations',copy:'International perspective, connected to local market knowledge. Explore our network across Europe, Asia and the Middle East.',links:[['Our global presence','/locations/'],...countries.map(c=>[`Nordiska ${c}`,`/locations/#${c.toLowerCase()}`])],feature:['Discuss your target market →','/contact/']},
+  locations: {title:'Our locations',copy:'International perspective, connected to local market knowledge. Explore our network across Europe, Asia and the Middle East.',links:[['Our global presence','/locations/'],...locations.map(country=>[country.name,`/locations/#${country.slug}`])],feature:['Discuss your target market →','/contact/']},
   mobile: {title:'Explore Nordiska',copy:'Connecting technology with global opportunity.',links:[['Home','/'],['Who we are','/about/'],['What we do','/services/'],['Industries we serve','/industries/'],['Our locations','/locations/'],['Contact us','/contact/']],feature:['Explore our presence →','/locations/']}
 };
 let opener = null, key = null;

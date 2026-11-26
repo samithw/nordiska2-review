@@ -5,7 +5,7 @@ The user's instruction governs the implementation: preserve the approved mockup 
 ## Source mapping
 
 - Approved HTML: original palette, typography, complete CSS, hero orbit, seven homepage service-card positions, five-sector gallery, map, header and full-screen menu.
-- Website blueprint: 20-page sitemap, 8-service taxonomy, service and industry layouts, one location page with six sections, related expertise and contextual enquiry links.
+- Website blueprint: 20-page sitemap, 8-service taxonomy, service and industry layouts, related expertise and contextual enquiry links. The Locations page now includes eight country sections following updated client feedback.
 - Client ODT: About, story, values, approach, market entry, go-to-market, partner search, channel sales, activation, water and solid waste copy.
 - New editorial copy: application consultancy, training, aftersales and solar; bioenergy and hydrogen adapted into distinct pages from the combined supplied draft. Deliverables and processes are proposed descriptions, requiring commercial review.
 
@@ -17,7 +17,7 @@ The current homepage and Services overview present eight services across three s
 - Approve proposed deliverables and process descriptions for each service.
 - Verify founders' experience since 1996 and the 2017 Malaysia milestone. The site does not describe 1996 as the company founding year.
 - Provide approved team profiles, portraits and case examples. None have been invented.
-- Confirm office/representative/partner status and named contacts for Finland, Malaysia, India, Vietnam, Philippines and UAE. The copy does not claim that all six are offices.
+- Confirm office/representative/partner status and named contacts for Finland, Malaysia, India, Philippines, Vietnam, UAE, Austria and The Netherlands. The copy does not claim that all eight are offices.
 - Provide enquiry recipient, routing/service endpoint and response expectations. The current form downloads an enquiry; it does not send it.
 - Supply an approved privacy notice before enabling online submissions.
 - Replace illustrative external imagery when approved assets are available. Images, world map and Google Fonts currently load from their original providers.
