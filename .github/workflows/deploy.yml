@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      preview_ref:
+        description: Branch or commit to publish under /preview/
+        required: true
+        default: codex/services-enquiry-update
+        type: string
 
 permissions:
   contents: read
@@ -16,14 +22,46 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out current main site
         uses: actions/checkout@v7
-      - name: Check, build and upload Astro site
-        uses: withastro/action@v6
+        with:
+          ref: main
+          path: current
+          persist-credentials: false
+      - name: Check out preview branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.preview_ref || 'codex/services-enquiry-update' }}
+          path: revision
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v6
         with:
           node-version: 24
-          build-cmd: npm run check && npm run build
-
+      - name: Build current main site
+        working-directory: current
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Build branch preview
+        working-directory: revision
+        env:
+          SITE_BASE_PATH: /nordiska2-review/preview
+          SITE_PREVIEW: 'true'
+        run: |
+          npm ci
+          npm run check
+          npm run build
+      - name: Assemble both sites
+        run: |
+          mkdir -p published/preview
+          cp -R current/dist/. published/
+          cp -R revision/dist/. published/preview/
+      - name: Upload combined Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: published
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -34,6 +72,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy both sites together
         id: deployment
         uses: actions/deploy-pages@v5

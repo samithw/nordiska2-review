@@ -8,13 +8,7 @@ import photos from '../../data/photos.json';
 import { withBase } from '../../utils/paths';
 import '../../styles/main/signal-content.css';
 import '../../styles/main/industries-explorer.css';
-const summaries: Record<string, string> = {
- 'water-wastewater': 'Connect water technology with the people specifying, building and operating treatment projects. We help align technical requirements with the right solutions and partners.',
- 'solid-waste': 'Find the right route for recycling, sorting and material recovery technologies. We connect solution providers with project partners and operators around the needs of each waste stream.',
- 'bioenergy': 'Bring biomass and biogas technologies closer to relevant demand. We combine market understanding, partner development and practical support for international growth.',
- 'green-hydrogen': 'Understand where your technology fits in an evolving value chain. We help assess market readiness, explore application needs and connect with relevant project stakeholders.',
- 'solar-energy': 'Connect your solar technology with suitable customers and commercial channels. We support positioning, partner search and channel development around your target markets.',
-};
+const summaries = Object.fromEntries(industries.map(industry=>[industry.slug,industry.body[0]]));
 ---
 <Base footerInvitation={{title:'Your technology.',accent:'The right connections.',copy:'Working across sectors or unsure where your solution fits? Tell us about your technology and the markets you want to reach.'}} title="Industries we serve">
  <main id="top" class="industries-explorer-preview">

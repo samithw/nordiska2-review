@@ -1,0 +1,11 @@
+---
+import { withBase } from '../../utils/paths';
+import { exploringOptions } from '../../data/enquiryOptions';
+---
+<section class="exploring-services" id="exploring-other-services" aria-labelledby="exploring-title"><div class="wrap">
+ <div class="eyebrow">Exploring Other Services</div><h2 id="exploring-title">An opportunity. A project.<br/><span>Something else in mind?</span></h2>
+ <div class="exploring-options">{exploringOptions.map(option=><a href={withBase(`/contact/?service=exploring-other-services&requirement=${option.value}`)}>{option.label}<span>Discuss your requirement</span></a>)}</div>
+</div></section>
+<style>
+.exploring-services{background:#eaf0f7;padding:72px 0;color:#17385d}.exploring-services .eyebrow{color:#2856a3;font-size:11px}.exploring-services h2{font-size:clamp(32px,4vw,52px);font-weight:500;line-height:1.12;letter-spacing:-.05em;margin:22px 0 34px}.exploring-services h2 span{color:#2856a3}.exploring-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.exploring-options a{background:#f8fafd;border:1px solid #c9d9e7;padding:26px;font-size:20px;line-height:1.4;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.exploring-options a span{font-size:13px;color:#2856a3}.exploring-options a:hover{border-color:#2856a3}.exploring-options a:focus-visible{outline:2px solid #2856a3;outline-offset:4px}@media(max-width:760px){.exploring-services{padding:50px 0}.exploring-options{grid-template-columns:1fr}.exploring-options a{font-size:18px;padding:22px}}
+</style>

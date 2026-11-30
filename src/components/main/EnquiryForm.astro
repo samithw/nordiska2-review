@@ -1,0 +1,25 @@
+---
+import services from '../../data/services.json';
+import industries from '../../data/industries.json';
+import { locations } from '../../data/locations';
+import { exploringOptions } from '../../data/enquiryOptions';
+import { withBase } from '../../utils/paths';
+import '../../styles/main/enquiry.css';
+---
+<form class="contact-form enquiry-form" id="enquiry-form" aria-label="Enquiry form" data-enquiry-form method="post" action={withBase('/contact/')}>
+ <div class="form-row"><label>Your name<input name="name" autocomplete="name" required maxlength="200"/></label><label>Company<input name="company" autocomplete="organization" required maxlength="200"/></label></div>
+ <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"/></label>
+ <div class="form-row"><label>Service<select name="service"><option value="">Not sure yet</option>{services.map(service=><option value={service.slug}>{service.name}</option>)}</select></label><label>Industry<select name="industry"><option value="">Select an industry</option>{industries.map(industry=><option value={industry.slug}>{industry.name}</option>)}</select></label></div>
+ <fieldset class="enquiry-exploring" data-exploring-fields hidden disabled><legend>What do you need support with?</legend>
+  <label>Service requirement<select name="requirement" required><option value="">Choose the support you need</option>{exploringOptions.map(option=><option value={option.value}>{option.label}</option>)}</select></label>
+  <label data-other-field hidden>Your service requirement<input name="other" maxlength="500" placeholder="Tell us what support you need" disabled/></label>
+ </fieldset>
+ <div class="form-row"><label>Location<select name="location"><option value="">Not sure yet</option>{locations.map(country=><option>{country.name}</option>)}</select></label><label>Target market<input name="market" maxlength="200" placeholder="Where would you like to grow?"/></label></div>
+ <label>Your technology or project<input name="technology" maxlength="300"/></label>
+ <label>Your opportunity<textarea name="message" required maxlength="5000" placeholder="What would you like to explore with us?"></textarea></label>
+ <label class="check-label"><input type="checkbox" name="privacy" required/><span>I have read the <a href={withBase('/privacy/')} target="_blank" rel="noopener">privacy information</a>.</span></label>
+ <button class="btn" type="submit" data-enquiry-submit disabled>Prepare enquiry</button>
+ <p class="form-note">Download a copy of your enquiry. This form does not send your details; online submission is not connected yet.</p>
+ <noscript><p>Please enable JavaScript to prepare an enquiry, or email <a href="mailto:info@nordiskasolutions.com">info@nordiskasolutions.com</a>.</p></noscript>
+ <p class="status" data-enquiry-status role="status" hidden></p>
+</form>

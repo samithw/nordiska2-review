@@ -1,12 +1,13 @@
 ---
 import { withBase } from '../utils/paths';
+import EnquiryDialog from '../components/main/EnquiryDialog.astro';
 import Footer from '../components/main/Footer.astro';
 import Header from '../components/main/Header.astro';
 import Menu from '../components/main/Menu.astro';
 import '../styles/main/approved.css';
 import '../styles/main/pages.css';
 import '../styles/main/service-cards.css';
-const { noindex = false, title = 'Turning innovation into international growth', description = 'Nordiska Solutions connects Nordic cleantech innovators with international markets, partners and customers.' } = Astro.props;
+const { noindex = import.meta.env.SITE_PREVIEW === 'true', title = 'Turning innovation into international growth', description = 'Nordiska Solutions connects Nordic cleantech innovators with international markets, partners and customers.' } = Astro.props;
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title} | Nordiska Solutions</title><meta name="description" content={description}/>{noindex && <meta name="robots" content="noindex, nofollow" />}<meta name="theme-color" content="#2856a3"/><link rel="icon" href={withBase('/nordiska-favicon.ico')} type="image/x-icon"/><link rel="preconnect" href="https://images.unsplash.com"/><link rel="preconnect" href="https://fonts.googleapis.com"/></head><body class="signal-preview">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="brand-blue" color-interpolation-filters="sRGB"><feFlood flood-color="#2856a3"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs></svg>
@@ -14,4 +15,5 @@ const { noindex = false, title = 'Turning innovation into international growth',
 
 <Menu/>
 <script>import '../scripts/main/navigation';</script>
+<EnquiryDialog />
 </body></html>

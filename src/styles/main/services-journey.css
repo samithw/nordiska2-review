@@ -7,7 +7,7 @@
 .services-journey-preview .page-hero-image:after{display:none}
 .services-journey-preview .eyebrow{font-size:10px;letter-spacing:.09em;font-weight:600;color:var(--journey-blue)}
 .journey-nav{position:sticky;top:var(--site-header-height,116px);z-index:25;background:#fbfcfef2;backdrop-filter:blur(12px);border-block:1px solid #d7e2ee}
-.journey-nav>.wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.journey-nav>.wrap{display:grid;grid-template-columns:repeat(2,1fr)}
 .journey-nav a{display:flex;align-items:center;gap:16px;min-height:70px;font-size:14px;font-weight:500;padding:14px 22px;border-right:1px solid #d7e2ee;color:var(--journey-muted);transition:color .2s,background .2s}
 .journey-nav a:first-child{border-left:1px solid #d7e2ee}
 .journey-nav a>span:first-child{font-size:10px;letter-spacing:.08em;color:var(--journey-blue)}

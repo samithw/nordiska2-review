@@ -12,7 +12,7 @@
 .explorer-intro>p{max-width:410px;font-size:15px;line-height:1.85;color:#58708c;margin:0 0 3px}
 /* Expanded sector chapters: every industry remains visible. */
 .explorer-jump{position:sticky;top:var(--site-header-height,116px);z-index:25;border-block:1px solid #d7e2ee;background:#fbfcfef2;backdrop-filter:blur(12px)}
-.explorer-jump>.wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.explorer-jump>.wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .explorer-jump a{display:flex;align-items:center;gap:10px;padding:22px 14px;min-height:72px;border-right:1px solid #d7e2ee;font-size:12px;line-height:1.4;font-weight:500;color:#37597c}
 .explorer-jump a:first-child{border-left:1px solid #d7e2ee}
 .explorer-jump a:hover{background:#eaf1f8;color:var(--brand)}

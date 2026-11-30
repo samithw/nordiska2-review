@@ -15,7 +15,7 @@ const prompt = {
  ...(invitation || {}),
 };
 const columns = [
- { title:'Expertise', links:services.map(({name,slug}) => [name.replace('ramp-up', 'ramp‑up'), `/services/${slug}/`]) },
+ { title:'Expertise', links:services.map(({name,slug,interactive}) => [name, interactive ? `/contact/?service=${slug}` : `/services/${slug}/`]) },
  { title:'Industries', links:industries.map(({name,slug}) => [name, `/industries/${slug}/`]) },
  { title:'Nordiska', links:[['Who we are','/about/'],['Our locations','/locations/'],['Contact us','/contact/']] },
 ];
@@ -60,7 +60,7 @@ const columns = [
  .footer-navigation h2{font:600 12px/1.6 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:#f5f8fc;margin:5px 0 22px}
  .footer-navigation ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
  .footer-expertise{padding-left:48px}
- .footer-expertise ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:20px}
+ .footer-expertise ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
  .footer-expertise li{align-self:start}
  .footer-expertise a{display:inline-block;max-width:175px;vertical-align:top;text-wrap:pretty}
  .footer-navigation li{font-size:13px;line-height:1.6}

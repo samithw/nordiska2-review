@@ -1,3 +1,5 @@
+import { openEnquiry } from './contact';
+import industries from '../../data/industries.json';
 import shortScreenStyles from '../../styles/main/orbit-short-screen.css?inline';
 import { cleantechHighlights as items } from '../../data/cleantechHighlights';
 import { withBase } from '../../utils/paths';
@@ -56,7 +58,7 @@ explorer.update=()=>{
   kicker.textContent='NORDIC EXPERTISE. INTERNATIONAL OPPORTUNITY.';
   const sectors=document.createElement('nav');sectors.className='hero-sectors';sectors.setAttribute('aria-label','Industries we support');
   const heading=document.createElement('span');heading.textContent='INDUSTRIES WE SUPPORT';sectors.append(heading);
-  for(const [name,slug] of [['Water & wastewater','water-wastewater'],['Solid waste','solid-waste'],['Bioenergy','bioenergy'],['Green hydrogen','green-hydrogen'],['Solar energy','solar-energy']]){
+  for(const {name,slug} of industries){
    const link=document.createElement('a');link.textContent=name;link.href=withBase('/industries/'+slug+'/');sectors.append(link);
   }
   contextual.append(sectors);
@@ -66,7 +68,7 @@ explorer.update=()=>{
   button.textContent=items[i].name;button.setAttribute('aria-label',`Explore ${items[i].name}`);
  });
 };
-explorer.open=()=>window.location.assign(explorer.items[explorer.current].url);
+explorer.open=()=>openEnquiry(explorer.items[explorer.current].url);
 explorer.update();
 explorer._base=0;explorer._opening=false;
 // Reuse BrandPositioning's existing orbit echoes and home.js continuation.

@@ -1,232 +1,103 @@
 [
   {
     "slug": "market-entry-strategy",
-    "name": "Market entry strategy",
-    "benefit": "From market evaluation to measurable success.",
-    "group": "Plan",
+    "name": "Market Entry, Re-entry & Advisory",
+    "benefit": "Your next market. A clearer direction.",
+    "audience": "For companies entering a new market, returning to a market or reviewing their international direction.",
     "body": [
-      "Entering a new market is a strategic decision — and success begins with the right foundation.",
-      "At Nordiska Solutions, we provide comprehensive market assessments, competitive analysis, and phased entry roadmaps tailored to your technology, resources, and growth ambitions. Before operations begin, evaluation is critical. We help you understand market dynamics, customer demand, regulatory frameworks, and competitive positioning — so you can move forward with clarity and confidence.",
-      "Our flexible service modules are customized to your stage of internationalization, whether you are exploring opportunities or ready to execute. Finding the right channel partners is only the first step. The real challenge is activating those partnerships and ensuring business flows effectively through them.",
-      "With proven tools, structured processes, and years of experience across Asia-Pacific and the Middle East, we support your successful market entry and expansion. Professional channel management strengthens your competitiveness, shortens time-to-market, and enhances financial performance.",
-      "And our work doesn’t stop at entry. As your presence grows, we help evaluate partner performance, optimize sector coverage, and identify opportunities to expand operations within your target markets. Together, we transform your initial market entry into a strong, scalable, and sustainable pillar of your global growth strategy."
+      "A new market brings questions. So does returning to a market where your priorities, partners or customers have changed. We help you understand where your technology fits and what deserves your attention next.",
+      "Bring us your ambition, your uncertainty or an opportunity you want to assess. Together, we can identify a useful starting point."
     ],
     "includes": [
-      "Market assessment and competitive analysis",
-      "Customer demand, regulatory context and market fit",
-      "Entry options and a phased expansion roadmap",
-      "Channel coverage and partner performance review"
-    ],
-    "audience": "For technology companies evaluating new markets or refining an existing international presence.",
-    "steps": [
-      "Understand your technology, resources and growth objectives.",
-      "Assess demand, competitors, routes to market and practical constraints.",
-      "Agree a phased roadmap and priorities for the next stage."
+      "Market opportunity and technology fit",
+      "Entry and re-entry priorities",
+      "Commercial direction and advisory support"
     ],
     "related": [
       "go-to-market-strategy",
-      "partner-search"
+      "application-consultancy"
     ],
-    "photo": "strategy"
+    "photo": "strategy",
+    "group": "Market direction",
+    "interactive": false
   },
   {
     "slug": "go-to-market-strategy",
-    "name": "Go-to-market strategy",
-    "benefit": "Turn market potential into commercial success.",
-    "group": "Plan",
+    "name": "Go-to-Market Strategy",
+    "benefit": "Turn your market ambition into commercial momentum.",
+    "audience": "For companies ready to connect market strategy with customers, partners and practical commercial activity.",
     "body": [
-      "Entering a new market requires more than ambition — it demands a clear, actionable plan.",
-      "At Nordiska Solutions, we design tailored go-to-market strategies that position your company for strong and sustainable entry into your chosen market. We work closely with you to define the optimal mode of entry, identify the right channels and partners, and establish clear budgets, timelines, and measurable KPIs.",
-      "Our recommendations are grounded in decades of real-world experience across Asia-Pacific and the Middle East. We assess your desired market positioning, analyze competitive dynamics, and evaluate channel structures and margin potential — ensuring your strategy is both commercially viable and strategically sound.",
-      "The result is a structured, data-driven roadmap that reduces risk, accelerates market penetration, and maximizes your return on investment.",
-      "With the right go-to-market strategy, you don’t just enter a market — you enter with purpose, precision, and competitive advantage."
+      "You know where you want to grow. The next question is how to reach the right customers and build the relationships that move your business forward.",
+      "Our go-to-market support connects positioning, partner search and channel development with market activation. Aftersales coordination can form part of the agreed scope, keeping customer relationships connected beyond the first sale."
     ],
     "includes": [
-      "Value proposition and competitive positioning",
-      "Entry model and channel structure",
-      "Budgets, responsibilities and launch timeline",
-      "Practical KPIs and measures of progress"
-    ],
-    "audience": "For companies that have chosen a target market and need an actionable commercial launch plan.",
-    "steps": [
-      "Translate market insight into a clear customer proposition.",
-      "Define channels, partners, responsibilities and launch resources.",
-      "Set priorities, milestones and a framework for measuring progress."
+      "Market positioning and routes to customers",
+      "Partner search and channel development",
+      "Market activation and commercial follow-through",
+      "Aftersales communication and coordination"
     ],
     "related": [
-      "partner-search",
-      "channel-sales-support"
+      "market-entry-strategy",
+      "training"
     ],
-    "photo": "strategy"
-  },
-  {
-    "slug": "partner-search",
-    "name": "Channel development & partner search",
-    "benefit": "Find the right partners. Build the right channels.",
-    "group": "Connect & grow",
-    "body": [
-      "Identifying and securing the right business partners in international markets can be complex, costly, and time-consuming. The real question is not just where to start — but how to find partners who are aligned with your vision and capable of delivering results.",
-      "Nordiska Solutions specializes in strategic partner search and channel development across Southeast Asia, Korea, Japan, Saudi Arabia (KSA), the UAE, and Qatar. We help you efficiently identify, assess, and recruit qualified distributors, agents, EPC contractors, and strategic partners who have a genuine interest in collaborating with companies like yours.",
-      "Our structured methodology ensures that potential partners are carefully screened and evaluated based on capability, market reach, financial strength, and long-term compatibility. Where discretion is required, confidentiality is treated as paramount. Alternatively, if your objective is to actively position your company within a specific industry as seeking representation, we manage that process professionally and strategically.",
-      "Finding a partner is only the beginning. We focus on building sustainable channel structures that generate consistent business flow and long-term growth. Backed by real-world experience and proven systems, we help you secure the right partners — and turn those partnerships into measurable market success.",
-      "To explore how we can support your channel development strategy, contact Nordiska Solutions"
-    ],
-    "includes": [
-      "Distributor, agent and EPC partner identification",
-      "Screening for capability, reach and commercial alignment",
-      "Confidential outreach and introductions",
-      "Channel structure and partner activation planning"
-    ],
-    "audience": "For businesses seeking qualified commercial partners, buyers or project collaborators in international markets.",
-    "steps": [
-      "Define your ideal partner and the intended commercial relationship.",
-      "Identify and evaluate candidates against agreed criteria.",
-      "Support introductions and prepare the next steps for activation."
-    ],
-    "related": [
-      "channel-sales-support",
-      "market-entry-strategy"
-    ],
-    "photo": "people"
-  },
-  {
-    "slug": "channel-sales-support",
-    "name": "Channel sales ramp-up support",
-    "benefit": "Turn partnerships into performance.",
-    "group": "Connect & grow",
-    "body": [
-      "Securing the right partners is only the first step. The real impact comes when those partnerships start delivering consistent, measurable sales results.",
-      "Nordiska Solutions works closely with you and your in-market partners to accelerate sales performance and ensure momentum from day one. We act as a strategic bridge between yourregional office and local sales teams — aligning objectives, strengthening communication, and ensuring execution stays on track.",
-      "From sales readiness and product positioning to pipeline activation and performance monitoring, we support the practical implementation of agreed sales plans. We facilitate transparent information flow, coordinated activities, and clear accountability — so nothing is lost between strategy and execution.",
-      "The outcome? Faster ramp-up, stronger channel engagement, and sustained revenue growth in your target markets."
-    ],
-    "includes": [
-      "Partner alignment and sales readiness",
-      "Product positioning and pipeline activation",
-      "Coordination between regional and local teams",
-      "Performance monitoring and agreed follow-up"
-    ],
-    "audience": "For companies with appointed partners that need practical support to activate and develop their sales channels.",
-    "steps": [
-      "Align objectives, responsibilities and sales plans with your partners.",
-      "Support market activity and coordinated opportunity development.",
-      "Review progress and adapt priorities with your team."
-    ],
-    "related": [
-      "partner-search",
-      "on-site-training",
-      "aftersales-services"
-    ],
-    "photo": "sales"
-  },
-  {
-    "slug": "market-activation",
-    "name": "Brand visibility & market activation",
-    "benefit": "Make your presence seen. Make your impact felt.",
-    "group": "Connect & grow",
-    "body": [
-      "Entering a new market is not only about having the right product — it’s about being visible, credible, and trusted.",
-      "Nordiska Solutions strengthens your market presence through targeted trade exhibitions, focused seminars, industry forums, and curated networking events that place you directly in front of decision-makers and qualified buyers. We ensure your brand is positioned strategically within the right sectors, industries, and conversations.",
-      "Beyond participation, we activate markets. Through structured engagement plans and coordinated communication efforts, we help transform visibility into meaningful dialogue — and dialogue into commercial opportunity.",
-      "By combining strategic insight with hands-on execution, we build a strong and credible market footprint for your business, laying the foundation for sustainable, long-term growth across the dynamic and fast-growing ASEAN region."
-    ],
-    "includes": [
-      "Market positioning and targeted communication",
-      "Trade exhibitions, seminars and industry forums",
-      "Curated networking and buyer engagement",
-      "Structured follow-up from interest to opportunity"
-    ],
-    "audience": "For technology providers building credibility and starting commercial conversations in a new market.",
-    "steps": [
-      "Identify priority audiences and define a relevant market message.",
-      "Plan targeted events, outreach and stakeholder engagement.",
-      "Coordinate follow-up and develop the strongest opportunities."
-    ],
-    "related": [
-      "channel-sales-support",
-      "partner-search"
-    ],
-    "photo": "sales"
+    "photo": "sales",
+    "group": "Market direction",
+    "interactive": false
   },
   {
     "slug": "application-consultancy",
-    "name": "Application consultancy",
-    "benefit": "Connect your technology with the right application.",
-    "group": "Deliver & support",
+    "name": "Application Consulting",
+    "benefit": "The right technology. The right application.",
+    "audience": "For technology providers and project stakeholders considering an application or project requirement.",
     "body": [
-      "A promising technology creates value when it fits the needs of a real application. We help technology providers and project stakeholders understand requirements, compare options and connect technical decisions with commercial priorities.",
-      "Working alongside your technical team, we review process needs, operating conditions and project expectations. The scope is agreed around your technology and the application, with specialist input coordinated where needed."
+      "Does the technology fit the application? We bring technical understanding and commercial perspective to the conversation, alongside your specialists.",
+      "Tell us what you are trying to achieve, the conditions involved and where you need a clearer view. We can explore the right support for your next decision."
     ],
     "includes": [
-      "Application and project requirement review",
-      "Technology fit and selection support",
-      "Coordination of technical and commercial stakeholders",
-      "Clear next steps for project and partner discussions"
-    ],
-    "audience": "For cleantech providers assessing project fit, and stakeholders seeking suitable technology partners.",
-    "steps": [
-      "Clarify the application, requirements and available information.",
-      "Review technology fit with the responsible technical specialists.",
-      "Document considerations and coordinate the next discussion."
+      "Application requirements and technology fit",
+      "Technical and commercial conversations",
+      "Support for project and technology decisions"
     ],
     "related": [
-      "on-site-training",
-      "partner-search"
+      "training",
+      "go-to-market-strategy"
     ],
-    "photo": "office"
+    "photo": "office",
+    "group": "Technical support",
+    "interactive": false
   },
   {
-    "slug": "on-site-training",
-    "name": "On-site training",
-    "benefit": "Give local teams the confidence to succeed.",
-    "group": "Deliver & support",
+    "slug": "training",
+    "name": "Training",
+    "benefit": "Help your people move forward with confidence.",
+    "audience": "For companies preparing teams, partners or customers to understand and represent their technology.",
     "body": [
-      "Effective market support starts with people who understand the technology and its value. We help prepare partners, customer teams and local personnel with practical training tailored to their roles.",
-      "Programme content and delivery are agreed with your team. Sessions can address product knowledge, application understanding, customer conversations and the coordination needed to support local operations."
+      "People need the right understanding to explain, apply and support a technology. We can discuss training around your audience, their roles and what they need to achieve.",
+      "Content and format are agreed around your needs. Training is not limited to on-site delivery; where site-based sessions are relevant, the installation and practical requirements will guide the discussion."
     ],
     "includes": [
-      "Audience and training objective definition",
-      "Product and application knowledge",
-      "Sales readiness and customer communication",
-      "Practical follow-up and supporting materials"
-    ],
-    "audience": "For businesses preparing distributors, local sales teams or customers to represent and support their technology.",
-    "steps": [
-      "Agree the audience, learning objectives and delivery location.",
-      "Prepare a programme with your product and application specialists.",
-      "Deliver practical sessions and agree follow-up needs."
+      "Product and application understanding",
+      "Partner and team readiness",
+      "Training scope and format shaped around your needs"
     ],
     "related": [
-      "channel-sales-support",
-      "application-consultancy"
+      "application-consultancy",
+      "go-to-market-strategy"
     ],
-    "photo": "people"
+    "photo": "people",
+    "group": "Technical support",
+    "interactive": false
   },
   {
-    "slug": "aftersales-services",
-    "name": "Aftersales services",
-    "benefit": "Keep building beyond the first sale.",
-    "group": "Deliver & support",
-    "body": [
-      "Long-term growth depends on the quality of the relationship after a sale. We help coordinate communication between technology providers, partners and customers so that local needs reach the right people.",
-      "Support is scoped to your technology, market and existing service arrangements. We agree responsibilities, escalation routes and practical follow-up with your team before work begins."
-    ],
-    "includes": [
-      "Customer and partner communication",
-      "Local coordination and follow-up",
-      "Issue routing to the responsible technical team",
-      "Continuity across customer relationships"
-    ],
-    "audience": "For companies developing lasting customer relationships and coordinating support across international markets.",
-    "steps": [
-      "Agree the support scope and responsible contacts.",
-      "Establish communication and escalation arrangements.",
-      "Coordinate follow-up and review recurring support needs."
-    ],
-    "related": [
-      "on-site-training",
-      "channel-sales-support"
-    ],
-    "photo": "office"
+    "slug": "exploring-other-services",
+    "name": "Exploring Other Services",
+    "benefit": "What do you need support with?",
+    "audience": "Start with your opportunity, ongoing project or another requirement.",
+    "body": [],
+    "includes": [],
+    "related": [],
+    "photo": "people",
+    "group": "Other support",
+    "interactive": true
   }
 ]

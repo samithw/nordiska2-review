@@ -4,22 +4,8 @@ import JourneyServiceCard from './JourneyServiceCard.astro';
 import SignalLink from './signal/SignalLink.astro';
 import { withBase } from '../../utils/paths';
 import '../../styles/main/services-journey.css';
-const stages = [
- { id:'plan', name:'Find your route', phase:'Market insight & strategy', title:'Start with a clearer direction.', copy:'Before you commit to a new market, understand the opportunity. We help you assess where your technology fits and build a practical plan for taking it there.', outcome:'A clearer market choice and an actionable entry plan.', services:[
-  'market-entry-strategy',
-  'go-to-market-strategy',
- ]},
- { id:'grow', name:'Build your presence', phase:'Partners, visibility & sales', title:'Put the right relationships in motion.', copy:'A plan becomes useful when people act on it. Find suitable partners, build credibility with buyers and help local channels develop real commercial opportunities.', outcome:'A connected market presence with coordinated commercial activity.', services:[
-  'partner-search',
-  'market-activation',
-  'channel-sales-support',
- ]},
- { id:'support', name:'Support delivery', phase:'Applications, people & continuity', title:'Stay connected beyond the first opportunity.', copy:'Commercial progress needs practical follow-through. Connect your technology with application needs, prepare the people representing it and maintain communication after the sale.', outcome:'Better-prepared teams and continuity across customer relationships.', services:[
-  'application-consultancy',
-  'on-site-training',
-  'aftersales-services',
- ]},
-];
+import { serviceStages as stages } from '../../data/main/serviceStages';
+import ExploringServices from './ExploringServices.astro';
 ---
 <section class="services-journey-preview home-services-journey" id="services" aria-labelledby="home-services-title">
  <div class="wrap home-journey-heading"><div class="eyebrow">What we do</div><h2 id="home-services-title">From your first decision<br/><span>to ongoing support.</span></h2></div>
@@ -36,6 +22,7 @@ const stages = [
   </div>
  <div class="wrap home-journey-close"><SignalLink href={withBase('/services/')} label="Explore all services"/></div>
 </section>
+<ExploringServices />
 <script>import '../../scripts/main/services-journey.js';</script>
 <style>
  .home-services-journey{padding:90px 0 65px;scroll-margin-top:100px}

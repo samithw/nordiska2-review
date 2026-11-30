@@ -40,7 +40,7 @@ const locationDetails = [
  },
  { slug:'uae', region:'Middle East', title:'A connection to your next regional opportunity.',
   paragraphs:[
-   'Our partner-search offering includes the UAE. We help technology companies consider suitable distributors, agents, EPC contractors and strategic partners, with attention to capability, market reach and the potential for a lasting commercial relationship.',
+   'Our go-to-market support includes partner search in the UAE. We help technology companies consider suitable distributors, agents, EPC contractors and strategic partners, with attention to capability, market reach and the potential for a lasting commercial relationship.',
    'For your Middle East plans, we can discuss market positioning, partner evaluation and the support needed to turn introductions into coordinated activity. Your technology, target applications and available resources guide the starting point and the scope of the work.',
   ], focus:['Strategic partner search','Channel evaluation','Regional growth planning'],
   photo:'photo-1745750434535-5943ef2fd31a', caption:'Dubai, United Arab Emirates', alt:'Dubai skyline with the Burj Khalifa', photographer:'Sirav Talwar', source:'https://unsplash.com/photos/lMo2HjtoUpM',

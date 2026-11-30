@@ -1,0 +1,14 @@
+---
+import EnquiryForm from './EnquiryForm.astro';
+import { withBase } from '../../utils/paths';
+const onContactPage = Astro.url.pathname.replace(/\/$/,'') === withBase('/contact/').replace(/\/$/,'');
+---
+<dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-dialog-title" aria-describedby="enquiry-dialog-intro">
+ <div class="enquiry-dialog-card">
+  <div class="enquiry-dialog-header"><div><div class="eyebrow">Start a conversation</div><h2 id="enquiry-dialog-title">What’s your next move?</h2></div><button type="button" class="enquiry-close" data-enquiry-close aria-label="Close enquiry">×</button></div>
+  <p id="enquiry-dialog-intro">Tell us what you have in mind. We can explore the right starting point together.</p>
+  <p class="enquiry-context" data-enquiry-context hidden></p>
+  <div data-enquiry-slot>{!onContactPage && <EnquiryForm />}</div>
+ </div>
+</dialog>
+<script>import '../../scripts/main/contact.js';</script>

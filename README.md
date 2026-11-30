@@ -24,8 +24,7 @@ npm run preview
 
 ## Structure
 
-The build produces 20 pages: Home, About, Services, eight service details,
-Industries, five industry details, Locations, Contact and Privacy.
+This revision contains four service detail pages, an interactive Exploring Other Services enquiry route and three industry detail pages. Retired URLs redirect to their replacement pages.
 Classic pages, concept galleries, alternate homepages and unused experiments
 have been removed from the current source tree. The existing design, content,
 desktop orbit and mobile carousel are retained.
@@ -56,3 +55,26 @@ The contact form validates an enquiry and downloads a text copy; it does not
 send or store it. Connect an approved submission endpoint and update the privacy
 notice before enabling online enquiries. Client confirmation of service claims,
 locations and imagery is still needed; see `docs/content-review.md`.
+
+## Services and enquiry branch preview
+
+Branch: `codex/services-enquiry-update`. Current main stays at
+`https://samithw.github.io/nordiska2-review/`; the branch preview is at
+`https://samithw.github.io/nordiska2-review/preview/` after manual deployment.
+
+Run **Deploy to GitHub Pages** using this branch and set `preview_ref` to the
+branch to review. This workflow checks out main and the preview separately,
+builds both, and publishes them in one artifact. The preview base is set through
+`SITE_BASE_PATH=/nordiska2-review/preview`; `SITE_PREVIEW=true` adds noindex.
+All internal routes and assets use the shared base helper.
+
+Until this workflow is merged into main, run manual deployments from this branch.
+The older workflow on main still publishes only the root site and would remove
+the preview if triggered. No source changes to main are required to review this branch.
+
+`EnquiryForm.astro` owns all fields; `EnquiryDialog.astro` hosts the lightbox.
+There is one form instance per page. On Contact, that same form moves between
+the inline section and the dialog, retaining entered values. `contact.js` owns
+context, conditional fields, validation and download-only handling in both views.
+No enquiry drafts are written to browser storage. The submission endpoint and
+client's updated form fields are pending; this revision does not send enquiries.
