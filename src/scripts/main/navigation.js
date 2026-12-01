@@ -1,4 +1,4 @@
-import { withBase } from '../../utils/paths';
+import { currentNavItem, withBase } from '../../utils/paths';
 import services from '../../data/services.json';
 import industries from '../../data/industries.json';
 import { locations } from '../../data/locations';
@@ -23,7 +23,25 @@ function openMenu(next,button){
   if(key===next){closeMenu();return;}
   key=next;opener=button;const m=menus[next];
   $('#menu-title').textContent=m.title;$('#menu-copy').textContent=m.copy;
-  $('#menu-links').replaceChildren(...m.links.map(([label,href])=>{const a=document.createElement('a');a.href=withBase(href);const text=document.createElement('span');text.className='action-link-label';text.textContent=label;a.append(text);const arrow=document.createElement('span');arrow.textContent='→';a.append(arrow);return a}));
+  $('#menu-links').replaceChildren(...m.links.map(([label,href])=>{
+    const link=document.createElement('a');
+    link.href=withBase(href);
+    const current=currentNavItem(location.pathname,href,next==='mobile');
+    if(current) link.setAttribute('aria-current',current);
+    const text=document.createElement('span');
+    text.className='action-link-label';
+    text.textContent=label;
+    if(current) {
+      const strokes=document.createElement('span');
+      strokes.className='nav-current-strokes';
+      strokes.setAttribute('aria-hidden','true');
+      text.append(strokes);
+    }
+    const arrow=document.createElement('span');
+    arrow.textContent='→';
+    link.append(text,arrow);
+    return link;
+  }));
   $('#menu-feature-link').toggleAttribute('data-enquiry',m.feature[1].startsWith('/contact/'));$('#menu-feature-link').href=withBase(m.feature[1]);$('#menu-feature-link').textContent=m.feature[0];
   $('#mega').hidden=false;document.body.classList.add('menu-open');document.body.style.overflow='hidden';
   $('main').inert=true;$('footer').inert=true;

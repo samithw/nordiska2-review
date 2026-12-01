@@ -5,3 +5,28 @@ a:is(:hover,:focus-visible)>.action-link-label,
 .signal-service-links a:is(:hover,:focus-visible)>span,
 .global-contact a:is(:hover,:focus-visible)>span,
 a.link:not(:has(>span)):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+
+.nav-current-strokes{display:inline-block;width:11px;height:2px;background:currentColor;box-shadow:0 4px currentColor;transform:skewY(-29deg)}
+
+header .nav > :is(a,button),.mega-links a>.action-link-label{
+ text-decoration-line:underline;
+ text-decoration-color:transparent;
+ text-decoration-thickness:1.5px;
+ text-underline-offset:3px;
+}
+.mega-links a>.action-link-label{transition:text-decoration-color .18s ease}
+header .nav > :is([aria-current],[aria-expanded="true"],:focus-visible),
+.mega-links a:is([aria-current],:focus-visible)>.action-link-label{
+ text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);
+}
+@media(hover:hover){
+ header .nav > :hover,.mega-links a:hover>.action-link-label{
+  text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);
+ }
+}
+header .nav:has(>[aria-expanded="true"]) > [aria-current]:not([aria-expanded="true"]){
+ text-decoration-color:transparent;
+}
+@media(prefers-reduced-motion:reduce){
+ .mega-links a>.action-link-label{transition:none}
+}

@@ -6,4 +6,14 @@ import { withBase } from '../../utils/paths';
  .mega{top:96px}
  @media(max-width:960px){.mega{top:80px}}
  .mega-close{right:max(var(--pad),calc((100% - 1260px)/2))}
+ .mega-links :global(a[aria-current]){color:var(--accent);font-weight:700}
+ .mega-links :global(.nav-current-strokes){margin-left:8px;vertical-align:.32em}
+ .mega-links :global(a){transition:color .18s ease,background-color .18s ease}
+ .mega-links :global(a > span:last-child){transition:transform .18s ease}
+ .mega-links :global(a:is(:hover,:focus-visible) > span:last-child){transform:translateX(4px)}
+ .mega-links :global(a:focus-visible){outline:2px solid var(--accent);outline-offset:3px;color:var(--accent)}
+ @media(prefers-reduced-motion:reduce){
+  .mega-links :global(a),.mega-links :global(a > span:last-child){transition:none}
+  .mega-links :global(a:is(:hover,:focus-visible) > span:last-child){transform:none}
+ }
 </style>
