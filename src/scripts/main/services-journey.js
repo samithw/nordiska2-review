@@ -1,3 +1,4 @@
+import { lengthAtY } from './journey-motion';
 const route=document.querySelector('.journey-route');
 const svg=route.querySelector('.journey-path');
 const paths=[...svg.querySelectorAll('path')];
@@ -20,8 +21,8 @@ function draw(){
  const endElement=route.querySelector('.journey-end');
  const finalX=points[points.length-1].x;
  endElement.style.setProperty('--journey-end-offset',`${mobile?0:finalX-bounds.width/2}px`);
- const end=endElement.getBoundingClientRect();
- const last={x:finalX,y:end.top-bounds.top+12};
+ const marker=endElement.querySelector('.journey-scroll-marker').getBoundingClientRect();
+ const last={x:finalX,y:marker.top+marker.height/2-bounds.top};
  let d=`M ${points[0].x} 0 L ${points[0].x} ${points[0].y}`;
  points.slice(1).forEach((point,i)=>{
   const previous=points[i];
@@ -37,12 +38,12 @@ function draw(){
  paths.forEach(path=>path.setAttribute('d',d));
  length=progress.getTotalLength();progress.style.strokeDasharray=String(length);
  update();
+ dispatchEvent(new Event('journey-layout'));
 }
 function update(){
  frame=0;const bounds=route.getBoundingClientRect();
  const cursor=innerHeight*.48-bounds.top;
- const ratio=Math.max(0,Math.min(1,cursor/Math.max(1,bounds.height)));
- progress.style.strokeDashoffset=String(reduce.matches?0:length*(1-ratio));
+ progress.style.strokeDashoffset=String(reduce.matches?0:length-lengthAtY(progress,cursor));
  let current=-1;
  stages.forEach((stage,i)=>{const reached=cursor>=points[i].y;stage.toggleAttribute('data-reached',reached||reduce.matches);if(reached)current=i});
  links.forEach((link,i)=>{if(i===current)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current')});

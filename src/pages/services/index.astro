@@ -28,7 +28,7 @@ import ExploringServices from '../../components/main/ExploringServices.astro';
      {stage.focus.length>0 && <aside class="journey-service-focus" aria-label="Service focus areas"><span class="eyebrow">Focus areas</span><ul>{stage.focus.map(item=><li>{item}</li>)}</ul></aside>}
     </div>
    </section>)}
-   <div class="journey-end"><span aria-hidden="true">↗</span><p>Your next step starts with your priorities.</p></div>
+   <div class="journey-end"><span class="journey-scroll-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Different priorities? Keep scrolling.</p></div>
   </div>
 
   <ExploringServices />

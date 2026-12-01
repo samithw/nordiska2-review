@@ -1,11 +1,70 @@
 ---
 import { withBase } from '../../utils/paths';
-import { exploringOptions } from '../../data/enquiryOptions';
+const options = [
+ {value:'opportunity-win',title:'Move an opportunity forward',copy:['Get support with an ongoing opportunity','and the next steps towards securing it.'],action:'Discuss your opportunity'},
+ {value:'project-sourcing',title:'Source for an ongoing project',copy:['Explore sourcing support for a project','already under execution.'],action:'Discuss sourcing support'},
+ {value:'other',title:'Something else in mind?',copy:['Tell us what support you’re looking for,','and we can explore how to help.'],action:'Discuss your requirements'},
+];
 ---
-<section class="exploring-services" id="exploring-other-services" aria-labelledby="exploring-title"><div class="wrap">
- <div class="eyebrow">Exploring Other Services</div><h2 id="exploring-title">An opportunity. A project.<br/><span>Something else in mind?</span></h2>
- <div class="exploring-options">{exploringOptions.map(option=><a href={withBase(`/contact/?service=exploring-other-services&requirement=${option.value}`)}>{option.label}<span>Discuss your requirement</span></a>)}</div>
+<section class="exploring-services" id="exploring-other-services" aria-labelledby="exploring-title"><svg class="exploring-path" aria-hidden="true" preserveAspectRatio="none"><path class="exploring-path-base"/><g class="exploring-path-progress"/></svg><div class="wrap exploring-layout">
+ <div class="exploring-heading"><div class="eyebrow">Exploring Other Services</div><h2 id="exploring-title">An opportunity. A project.<br/><span>Something else in mind?</span></h2><p class="exploring-lead">Not every next step fits a service category.</p><p>You may have a commercial opportunity to move forward, a project already under way, or a challenge that needs a different approach.</p></div>
+ <div class="exploring-options">
+  {options.map(option=><article class="exploring-branch">
+   <span class="exploring-junction" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+     <path d="m10 6 6 6-6 6"/>
+    </svg>
+   </span>
+   <h3>{option.title}</h3><p>{option.copy[0]}<br class="exploring-copy-break"/>{" "}{option.copy[1]}</p>
+   <a class="exploring-enquiry" data-enquiry aria-haspopup="dialog" aria-controls="enquiry-dialog" title="Open enquiry form" href={withBase(`/contact/?service=exploring-other-services&requirement=${option.value}`)}><span class="exploring-link-label">{option.action}</span><span class="exploring-link-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </article>)}
+ </div>
 </div></section>
+<script>import '../../scripts/main/exploring-services.js';</script>
 <style>
-.exploring-services{background:#eaf0f7;padding:72px 0;color:#17385d}.exploring-services .eyebrow{color:#2856a3;font-size:11px}.exploring-services h2{font-size:clamp(32px,4vw,52px);font-weight:500;line-height:1.12;letter-spacing:-.05em;margin:22px 0 34px}.exploring-services h2 span{color:#2856a3}.exploring-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.exploring-options a{background:#f8fafd;border:1px solid #c9d9e7;padding:26px;font-size:20px;line-height:1.4;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.exploring-options a span{font-size:13px;color:#2856a3}.exploring-options a:hover{border-color:#2856a3}.exploring-options a:focus-visible{outline:2px solid #2856a3;outline-offset:4px}@media(max-width:760px){.exploring-services{padding:50px 0}.exploring-options{grid-template-columns:1fr}.exploring-options a{font-size:18px;padding:22px}}
+.exploring-services{--journey-marker-background:#eaf0f7;position:relative;isolation:isolate;background:var(--journey-marker-background);padding:72px 0 80px;color:#17385d}
+.exploring-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(48px,4vw,64px);align-items:start}
+.exploring-heading{position:relative;z-index:1;max-width:none}
+.exploring-heading .eyebrow{color:#2856a3;font-size:11px;font-weight:600;letter-spacing:.09em}
+.exploring-heading h2{font-size:clamp(32px,3.6vw,48px);font-weight:500;line-height:1.12;letter-spacing:-.05em;margin:22px 0}
+.exploring-heading h2 span{color:#2856a3}
+.exploring-heading>p{font-size:15px;line-height:1.8;color:#58708c;margin:0 0 18px;max-width:440px}
+.exploring-heading>.exploring-lead{font-size:21px;line-height:1.5;letter-spacing:-.025em;color:#17385d;margin-top:28px}
+.exploring-options{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:0}
+.exploring-path{position:absolute;left:0;top:0;z-index:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.exploring-path :global(path){fill:none;stroke:#c7d8e8;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.exploring-branch{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;min-width:0;padding:0 0 0 64px}
+.exploring-junction{position:absolute;top:16px;left:16px;transform:translate(-50%,-50%)}
+.exploring-junction svg{width:20px;height:20px}
+.exploring-branch h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.25;margin:0 0 12px;max-width:440px}
+.exploring-branch>p{font-size:14px;line-height:1.75;color:#58708c;max-width:440px;margin:0 0 12px}
+.exploring-enquiry{display:inline-flex;align-items:center;align-self:start;gap:10px;min-height:44px;margin-top:0;color:#2856a3;font-size:12px;font-weight:600;line-height:1.5;text-decoration:none}
+.exploring-link-circle{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #adc8e0;border-radius:50%;transition:color .2s,background .2s,border-color .2s}
+.exploring-link-circle svg{width:20px;height:20px}
+.exploring-enquiry:is(:hover,:focus-visible) .exploring-link-label{text-decoration:underline;text-underline-offset:4px}
+.exploring-enquiry:is(:hover,:focus-visible) .exploring-link-circle{background:#2856a3;border-color:#2856a3;color:#fff}
+.exploring-enquiry:focus-visible{outline:2px solid #2856a3;outline-offset:4px}
+@media(max-width:960px){
+ .exploring-layout{grid-template-columns:minmax(0,1fr);gap:40px}
+ .exploring-heading{max-width:680px;padding-left:56px}
+ .exploring-heading>p{max-width:540px}
+ .exploring-branch{padding-left:56px}
+ .exploring-branch h3,.exploring-branch>p{max-width:540px}
+}
+@media(max-width:760px){
+ .exploring-services{padding:50px 0 56px}
+ .exploring-options{gap:36px}
+ .exploring-heading>p{font-size:14px}
+ .exploring-heading>.exploring-lead{font-size:20px}
+ .exploring-copy-break{display:none}
+ .exploring-branch h3{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){.exploring-link-circle{transition:none}}
+</style>
+
+<style>
+.exploring-path-progress :global(path){stroke:#2856a3}
+.exploring-branch[data-reached] .exploring-junction{background:#2856a3;border-color:#2856a3;color:#fff;animation:exploring-node-pop .5s ease-out}
+@keyframes exploring-node-pop{0%{scale:1}45%{scale:1.22}75%{scale:.97}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){.exploring-branch[data-reached] .exploring-junction{animation:none}}
 </style>
