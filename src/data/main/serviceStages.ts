@@ -1,6 +1,7 @@
 export const serviceStages = [
   {
     "id": "plan",
+    "focus": ["Market assessment", "Entry and re-entry options", "A phased roadmap"],
     "name": "Market direction",
     "phase": "Market Entry, Re-entry & Advisory",
     "title": "Choose your next direction.",
@@ -12,6 +13,7 @@ export const serviceStages = [
   },
   {
     "id": "grow",
+    "focus": ["Positioning", "Partners and channels", "Market activation"],
     "name": "Commercial growth",
     "phase": "Go-to-Market Strategy",
     "title": "Turn direction into market presence.",
@@ -23,6 +25,7 @@ export const serviceStages = [
   },
   {
     "id": "support",
+    "focus": [],
     "name": "Technical capability",
     "phase": "Application Consulting & Training",
     "title": "Connect technology, applications and people.",
