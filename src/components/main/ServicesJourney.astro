@@ -1,0 +1,31 @@
+---
+import services from '../../data/services.json';
+import { serviceStages as stages } from '../../data/main/serviceStages';
+import JourneyServiceCard from './JourneyServiceCard.astro';
+import '../../styles/main/services-journey.css';
+---
+<div class="journey-route wrap">
+ <svg class="journey-path" aria-hidden="true" preserveAspectRatio="none"><path class="journey-path-base"/><path class="journey-path-progress"/></svg>
+ {stages.map((stage,i)=><section id={stage.id} class:list={['journey-stage',{'journey-stage-reverse':i===1}]} aria-labelledby={`${stage.id}-title`}>
+  <div class="journey-stop" aria-hidden="true"><span>0{i+1}</span></div>
+  <div class="journey-stage-intro"><div class="eyebrow">0{i+1} / {stage.name}</div><h2 id={`${stage.id}-title`}>{stage.title}</h2><p>{stage.copy}</p><div class="journey-outcome"><span class="eyebrow">What we work towards</span><p>{stage.outcome}</p></div><span class="journey-phase">{stage.phase}</span></div>
+  <div class:list={['journey-service-grid',{'journey-service-grid-three':stage.services.length===3,'journey-service-grid-single':stage.services.length===1}]}>
+   {stage.services.map((slug,j)=>{const service=services.find(s=>s.slug===slug)!;return <JourneyServiceCard {service} number={`0${i+1}.${j+1}`} />})}
+   {stage.focus.length>0 && <aside class="journey-service-focus" aria-label="Service focus areas"><span class="eyebrow">Focus areas</span><ul>{stage.focus.map(item=><li>{item}</li>)}</ul></aside>}
+  </div>
+ </section>)}
+ <div class="journey-end">
+  <span class="journey-scroll-marker" aria-hidden="true">
+   <svg viewBox="0 0 24 24" fill="none">
+    <path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+   </svg>
+  </span>
+  <p><strong>Looking for a different kind of support?</strong> Explore more ways we can help below.</p>
+ </div>
+</div>
+<div class="journey-transition wrap"><slot /></div>
+<script>import '../../scripts/main/services-journey.js';</script>
+<style>
+ .journey-transition{display:flex;align-items:flex-start;justify-content:flex-end;min-height:131px;padding-block:24px 65px}
+ @media(max-width:760px){.journey-transition{min-height:111px;padding-bottom:45px}}
+</style>

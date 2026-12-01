@@ -1,9 +1,7 @@
 ---
 import Base from '../../layouts/MainLayout.astro';
 import PageHero from '../../components/main/PageHero.astro';
-import services from '../../data/services.json';
-import JourneyServiceCard from '../../components/main/JourneyServiceCard.astro';
-import '../../styles/main/services-journey.css';
+import ServicesJourney from '../../components/main/ServicesJourney.astro';
 import '../../styles/main/signal-content.css';
 import { serviceStages as stages } from '../../data/main/serviceStages';
 import ExploringServices from '../../components/main/ExploringServices.astro';
@@ -18,21 +16,8 @@ import ExploringServices from '../../components/main/ExploringServices.astro';
    <div><div class="eyebrow">A connected approach</div><h2 id="journey-title">One ambition.<br /><span>Support at every stage.</span></h2></div>
    <div><p class="journey-lead">Start where you need us.</p><p>Choose support for one stage or work with us across the journey. This is a typical route: services can overlap, and technical discussions may begin long before market entry.</p><span class="journey-scroll-note">Follow the path to explore our services <span aria-hidden="true">↓</span></span></div>
   </section>
-  <div class="journey-route wrap">
-   <svg class="journey-path" aria-hidden="true" preserveAspectRatio="none"><path class="journey-path-base"/><path class="journey-path-progress"/></svg>
-   {stages.map((stage,i)=><section id={stage.id} class:list={['journey-stage',{'journey-stage-reverse':i===1}]} aria-labelledby={`${stage.id}-title`}>
-    <div class="journey-stop" aria-hidden="true"><span>0{i+1}</span></div>
-    <div class="journey-stage-intro"><div class="eyebrow">0{i+1} / {stage.name}</div><h2 id={`${stage.id}-title`}>{stage.title}</h2><p>{stage.copy}</p><div class="journey-outcome"><span class="eyebrow">What we work towards</span><p>{stage.outcome}</p></div><span class="journey-phase">{stage.phase}</span></div>
-    <div class:list={['journey-service-grid',{'journey-service-grid-three':stage.services.length===3,'journey-service-grid-single':stage.services.length===1}]}>
-     {stage.services.map((slug,j)=>{const service=services.find(s=>s.slug===slug)!;return <JourneyServiceCard {service} number={`0${i+1}.${j+1}`} />})}
-     {stage.focus.length>0 && <aside class="journey-service-focus" aria-label="Service focus areas"><span class="eyebrow">Focus areas</span><ul>{stage.focus.map(item=><li>{item}</li>)}</ul></aside>}
-    </div>
-   </section>)}
-   <div class="journey-end"><span class="journey-scroll-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p>Different priorities? Keep scrolling.</p></div>
-  </div>
+  <ServicesJourney />
 
   <ExploringServices />
  </main>
-
- <script>import '../../scripts/main/services-journey.js';</script>
 </Base>

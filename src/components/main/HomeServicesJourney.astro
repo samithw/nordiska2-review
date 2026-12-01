@@ -1,42 +1,20 @@
 ---
-import services from '../../data/services.json';
-import JourneyServiceCard from './JourneyServiceCard.astro';
+import ServicesJourney from './ServicesJourney.astro';
 import SignalLink from './signal/SignalLink.astro';
 import { withBase } from '../../utils/paths';
-import '../../styles/main/services-journey.css';
-import { serviceStages as stages } from '../../data/main/serviceStages';
 import ExploringServices from './ExploringServices.astro';
 ---
 <section class="services-journey-preview home-services-journey" id="services" aria-labelledby="home-services-title">
  <div class="wrap home-journey-heading"><div class="eyebrow">What we do</div><h2 id="home-services-title">From your first decision<br/><span>to ongoing support.</span></h2></div>
-  <div class="journey-route wrap">
-   <svg class="journey-path" aria-hidden="true" preserveAspectRatio="none"><path class="journey-path-base"/><path class="journey-path-progress"/></svg>
-   {stages.map((stage,i)=><section id={stage.id} class:list={['journey-stage',{'journey-stage-reverse':i===1}]} aria-labelledby={`${stage.id}-title`}>
-    <div class="journey-stop" aria-hidden="true"><span>0{i+1}</span></div>
-    <div class="journey-stage-intro"><div class="eyebrow">0{i+1} / {stage.name}</div><h2 id={`${stage.id}-title`}>{stage.title}</h2><p>{stage.copy}</p><div class="journey-outcome"><span class="eyebrow">What we work towards</span><p>{stage.outcome}</p></div><span class="journey-phase">{stage.phase}</span></div>
-    <div class:list={['journey-service-grid',{'journey-service-grid-three':stage.services.length===3,'journey-service-grid-single':stage.services.length===1}]}>
-     {stage.services.map((slug,j)=>{const service=services.find(s=>s.slug===slug)!;return <JourneyServiceCard {service} number={`0${i+1}.${j+1}`} />})}
-     {stage.focus.length>0 && <aside class="journey-service-focus" aria-label="Service focus areas"><span class="eyebrow">Focus areas</span><ul>{stage.focus.map(item=><li>{item}</li>)}</ul></aside>}
-    </div>
-   </section>)}
-   <div class="journey-end">
-    <span class="journey-scroll-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <p><strong>Looking for a different kind of support?</strong> Explore more ways we can help below.</p>
-   </div>
-  </div>
- <div class="wrap home-journey-close"><SignalLink href={withBase('/services/')} label="Explore all services"/></div>
+ <ServicesJourney>
+  <SignalLink href={withBase('/services/')} label="Explore all services" />
+ </ServicesJourney>
 </section>
 <ExploringServices />
-<script>import '../../scripts/main/services-journey.js';</script>
 <style>
- .home-services-journey{padding:90px 0 65px;scroll-margin-top:100px}
+ .home-services-journey{padding-top:90px;scroll-margin-top:100px}
  .home-journey-heading>.eyebrow{margin-bottom:24px}
  .home-journey-heading h2{font-size:clamp(40px,4.6vw,66px);font-weight:500;letter-spacing:-.055em;line-height:1.08;margin:0 0 20px}
  .home-journey-heading h2 span{color:var(--journey-blue)}
- .journey-route{padding-bottom:58px}
- .journey-end{min-height:52px}
- .journey-end strong{display:block;color:var(--journey-ink);font-size:17px;font-weight:600}
- .home-journey-close{display:flex;justify-content:flex-end;padding-top:24px}
- @media(max-width:1200px){.journey-route{padding-bottom:32px}.journey-end{min-height:56px}}
- @media(max-width:760px){.home-services-journey{padding:64px 0 45px;scroll-margin-top:80px}.home-journey-heading h2{font-size:clamp(34px,8.8vw,48px)}}
+ @media(max-width:760px){.home-services-journey{padding-top:64px;scroll-margin-top:80px}.home-journey-heading h2{font-size:clamp(34px,8.8vw,48px)}}
 </style>

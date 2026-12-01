@@ -22,7 +22,7 @@
 .journey-scroll-note{display:inline-flex;align-items:center;gap:25px;font-size:11px;color:var(--journey-blue);margin-top:12px}
 .journey-scroll-note span{font-size:24px}
 .journey-route,.exploring-services{--journey-marker-size:50px;--journey-marker-gap:12px}
-.journey-route{position:relative;isolation:isolate;padding-bottom:70px}
+.journey-route{position:relative;isolation:isolate;padding-bottom:58px}
 .journey-path{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;pointer-events:none}
 .journey-path path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .journey-path-base{stroke:#c7d8e8}
@@ -52,10 +52,11 @@
 .journey-stage-reverse .journey-service-focus{grid-column:1;grid-row:1;padding-left:0;padding-right:14px}
 
 
-.journey-end{position:relative;left:var(--journey-end-offset,0px);display:flex;align-items:center;width:0;max-width:none;min-height:64px;margin:0 auto;padding:0;overflow:visible}
+.journey-end{position:relative;left:var(--journey-end-offset,0px);display:flex;align-items:center;width:0;max-width:none;min-height:52px;margin:0 auto;padding:0;overflow:visible}
 .journey-scroll-marker{position:absolute;left:0;top:50%;transform:translate(-50%,-50%)}
 .journey-scroll-marker svg{width:24px;height:24px}
 .journey-end p{flex:none;width:min(320px,calc(100vw - 95px));margin:0 0 0 calc(var(--journey-marker-size)/2 + 20px);font-size:15px;line-height:1.5;color:var(--journey-muted)}
+.journey-end strong{display:block;color:var(--journey-ink);font-size:17px;font-weight:600}
 .journey-compare{display:flex;justify-content:center;align-items:center;gap:20px;padding:18px;background:#eaf0f7;font-size:11px;color:#2856a3}
 .journey-compare span{color:#5d718b}
 /* All steps switch together; no special layout for the paired-card stage. */
@@ -64,7 +65,7 @@
  .journey-service-grid-single,.journey-stage-reverse .journey-service-grid-single{grid-template-columns:minmax(0,330px)}
  .journey-stage-reverse .journey-service-grid-single>.journey-service-card{grid-column:auto;grid-row:auto}
  .journey-route,.exploring-services{--journey-marker-size:33px;--journey-marker-gap:6px}
- .journey-route{padding-left:55px;padding-right:22px;padding-bottom:40px}
+ .journey-route{padding-left:55px;padding-right:22px;padding-bottom:32px}
  .journey-stage,.journey-stage-reverse{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 0 65px;scroll-margin-top:100px}
  .journey-stop,.journey-stage-reverse .journey-stop{left:-29px;top:43px;font-size:10px}
  .journey-stage-intro,.journey-stage-reverse .journey-stage-intro{grid-row:auto;grid-column:auto;max-width:680px;padding:0;justify-self:start}
@@ -74,7 +75,7 @@
  .journey-outcome{max-width:620px;margin-top:22px;padding-top:18px}
  .journey-outcome p{max-width:600px}
  .journey-phase{margin-top:8px}
- .journey-end{left:0;margin:10px 0 0 -29px}
+ .journey-end{left:0;min-height:56px;margin:10px 0 0 -29px}
  .journey-scroll-marker svg{width:20px;height:20px}
 
 }
