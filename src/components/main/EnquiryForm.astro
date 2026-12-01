@@ -8,8 +8,8 @@ import '../../styles/main/enquiry.css';
 ---
 <form class="contact-form enquiry-form" id="enquiry-form" aria-label="Enquiry form" data-enquiry-form method="post" action={withBase('/contact/')}>
  <div class="enquiry-details">
-  <div class="form-row"><label>Your name<input name="name" autocomplete="name" required maxlength="200"/></label><label>Company<input name="company" autocomplete="organization" required maxlength="200"/></label></div>
-  <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254"/></label>
+  <div class="form-row"><label>Your name<input name="name" autocomplete="name" required maxlength="200" placeholder="What should we call you?"/></label><label>Company<input name="company" autocomplete="organization" required maxlength="200" placeholder="Who do you work with?"/></label></div>
+  <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Where can we send a reply?"/></label>
   <div class="form-row"><label>Location<select name="location"><option value="">Select a location</option>{locations.map(country=><option>{country.name}</option>)}</select></label></div>
  </div>
  <div class="enquiry-interest">
