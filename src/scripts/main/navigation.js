@@ -23,7 +23,7 @@ function openMenu(next,button){
   if(key===next){closeMenu();return;}
   key=next;opener=button;const m=menus[next];
   $('#menu-title').textContent=m.title;$('#menu-copy').textContent=m.copy;
-  $('#menu-links').replaceChildren(...m.links.map(([label,href])=>{const a=document.createElement('a');a.href=withBase(href);a.append(document.createTextNode(label));const arrow=document.createElement('span');arrow.textContent='→';a.append(arrow);return a}));
+  $('#menu-links').replaceChildren(...m.links.map(([label,href])=>{const a=document.createElement('a');a.href=withBase(href);const text=document.createElement('span');text.className='action-link-label';text.textContent=label;a.append(text);const arrow=document.createElement('span');arrow.textContent='→';a.append(arrow);return a}));
   $('#menu-feature-link').toggleAttribute('data-enquiry',m.feature[1].startsWith('/contact/'));$('#menu-feature-link').href=withBase(m.feature[1]);$('#menu-feature-link').textContent=m.feature[0];
   $('#mega').hidden=false;document.body.classList.add('menu-open');document.body.style.overflow='hidden';
   $('main').inert=true;$('footer').inert=true;

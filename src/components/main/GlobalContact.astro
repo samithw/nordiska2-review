@@ -12,7 +12,7 @@ const { compact = false, showCompany = true, variant = 'default' } = Astro.props
  .global-contact-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;line-height:1.5;margin:0 0 14px;color:var(--muted)}
  .global-contact-name{font-size:18px;font-weight:500;line-height:1.5;margin:0 0 12px;color:var(--ink)}
  .global-contact a{display:block;width:fit-content;max-width:100%;font-size:18px;line-height:1.7;overflow-wrap:anywhere;margin:6px 0}
- .global-contact a:hover{text-decoration:underline;text-underline-offset:4px}
+ .global-contact a:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
  .global-contact a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
  .global-contact-compact{margin-top:25px;padding-top:20px}
  .global-contact-compact a{font-size:14px;margin:4px 0}

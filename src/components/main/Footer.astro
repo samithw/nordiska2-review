@@ -24,7 +24,7 @@ const columns = [
  <div class="wrap">
   {invitation !== false && <section class="footer-invitation" aria-labelledby="footer-invitation-title">
    <div><p class="footer-eyebrow">Let’s move forward</p><h2 id="footer-invitation-title">{prompt.title}{prompt.accent && <>{' '}<br/><span>{prompt.accent}</span></>}</h2></div>
-   <div class="footer-invitation-action"><p>{prompt.copy}</p><a data-enquiry class="footer-contact-link" href={withBase(prompt.href)}>{prompt.action}<span aria-hidden="true">↗</span></a></div>
+   <div class="footer-invitation-action"><p>{prompt.copy}</p><a data-enquiry class="footer-contact-link" href={withBase(prompt.href)}><span class="action-link-label">{prompt.action}</span><span aria-hidden="true">↗</span></a></div>
   </section>}
   <div class="footer-directory">
    <div class="footer-identity">
@@ -34,7 +34,7 @@ const columns = [
    </div>
    {columns.map(({title,links}) => <nav class:list={["footer-navigation", {"footer-expertise":title === "Expertise"}]} aria-label={title}><h2>{title}</h2><ul>{links.map(([name,path]) => <li><a href={withBase(path)}>{name}</a></li>)}</ul></nav>)}
   </div>
-  <div class="footer-meta"><span>© {new Date().getFullYear()} Nordiska Solutions</span><a href={withBase('/privacy/')}>Privacy policy</a><a class="footer-top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+  <div class="footer-meta"><span>© {new Date().getFullYear()} Nordiska Solutions</span><a href={withBase('/privacy/')}>Privacy policy</a><a class="footer-top-link" href="#top"><span class="action-link-label">Back to top </span><span aria-hidden="true">↑</span></a></div>
  </div>
 </footer>
 <style>
@@ -46,9 +46,9 @@ const columns = [
  .footer-invitation-action{width:100%;max-width:340px;justify-self:end}
  .footer-invitation-action>p{font-size:14px;line-height:1.8;color:#d2dfef;margin:0 0 22px}
  .footer-contact-link{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;font-size:13px;font-weight:600;background:#e7f1fc;color:#173462;padding:14px 20px;min-height:48px;transition:background .2s}
- .footer-contact-link span{font-size:23px;line-height:1;font-weight:400}
+ .footer-contact-link>span[aria-hidden]{font-size:23px;line-height:1;font-weight:400}
  .footer-contact-link:hover{background:white}
- .footer-directory{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1.85fr) minmax(0,.75fr) max-content;align-items:start;gap:24px;padding:52px 0 56px;border-top:1px solid #cfdef033}
+ .footer-directory{display:grid;grid-template-columns:minmax(0,1fr) fit-content(260px) fit-content(220px) max-content;align-items:start;gap:48px;padding:52px 0 56px;border-top:1px solid #cfdef033}
  .site-footer:not(.footer-with-invitation) .footer-directory{border-top:0;padding-top:0}
  .footer-brand{display:block;width:126px}
  .footer-brand img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
@@ -59,20 +59,20 @@ const columns = [
  .footer-identity :global(.global-contact-footer svg){width:15px;height:15px}
  .footer-navigation h2{font:600 12px/1.6 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:#f5f8fc;margin:5px 0 22px}
  .footer-navigation ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
- .footer-expertise{padding-left:48px}
- .footer-expertise ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
+ .footer-expertise{padding-left:0}
+ .footer-expertise ul{grid-template-columns:1fr}
  .footer-expertise li{align-self:start}
- .footer-expertise a{display:inline-block;max-width:175px;vertical-align:top;text-wrap:pretty}
+ .footer-expertise a{display:inline-block;max-width:260px;vertical-align:top;text-wrap:pretty}
  .footer-navigation li{font-size:13px;line-height:1.6}
  .footer-navigation a{color:#edf3fc;text-decoration:none;text-underline-offset:5px}
  .footer-navigation a:hover{text-decoration:underline;color:white}
  .footer-meta{display:flex;align-items:center;gap:28px;border-top:1px solid #cfdef033;padding:20px 0;font-size:11px;line-height:1.6;color:#b6c8df}
  .footer-meta>a:hover{color:white}
  .footer-top-link{margin-left:auto;display:inline-flex;align-items:center;gap:12px}
- .footer-top-link span{font-size:16px}
+ .footer-top-link>span[aria-hidden]{font-size:16px}
  .site-footer a:focus-visible{outline:2px solid #a8d0ff;outline-offset:6px}
  :global(.home-concept) .site-footer{padding-bottom:92px}
- @media(max-width:1050px){.footer-expertise{padding-left:0}.footer-directory{gap:32px;grid-template-columns:1.3fr 2fr}.footer-navigation:last-child{justify-self:start}.footer-invitation{gap:48px}}
+ @media(max-width:1200px){.footer-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}.footer-invitation{gap:48px}}
  @media(max-width:760px){
   .site-footer{padding:40px 0 20px}
   :global(.home-concept) .site-footer{padding-bottom:20px}
@@ -80,10 +80,10 @@ const columns = [
   .footer-invitation h2{font-size:clamp(34px,8.4vw,48px)}
   .footer-eyebrow{margin-bottom:16px}
   .footer-invitation-action{max-width:440px;justify-self:start}
-  .footer-directory{grid-template-columns:1fr 1fr;gap:34px 24px;padding:36px 0 40px}
+  .footer-directory{grid-template-columns:minmax(0,1fr);gap:34px;padding:36px 0 40px}
   .footer-identity{grid-column:1/-1}
   .footer-identity>p{max-width:440px;margin:18px 0 22px}
-  .footer-expertise{grid-column:1/-1}
+  .footer-expertise{grid-column:auto}
   .footer-brand{width:116px}
   .footer-navigation h2{margin:0 0 22px}
   .footer-navigation ul{gap:10px}

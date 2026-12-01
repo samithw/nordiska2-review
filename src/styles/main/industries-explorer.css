@@ -42,11 +42,11 @@
 .explorer-support{border-top:1px solid #d9e3ed;margin-top:28px;padding-top:26px}
 .explorer-support ul{display:grid;grid-template-columns:1fr}
 .explorer-support a{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #e1e8f0;font-size:12px;line-height:1.6;color:var(--brand)}
-.explorer-support a span{font-size:20px}
-.explorer-support a:hover{text-decoration:underline;text-underline-offset:4px}
+.explorer-support a>span[aria-hidden]{font-size:20px}
+.explorer-support a:is(:hover,:focus-visible) .action-link-label{text-decoration:underline;text-underline-offset:4px}
 .explorer-panel-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:32px}
 .explorer-discuss{font-size:12px;color:#58708c;text-underline-offset:4px}
-.explorer-discuss:hover{text-decoration:underline}
+.explorer-discuss:is(:hover,:focus-visible) .action-link-label{text-decoration:underline;text-underline-offset:4px}
 .explorer-jump a:focus-visible,.explorer-panel a:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
 .explorer-compare{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 22px;background:#eaf0f7;font-size:11px;color:var(--brand)}
 .explorer-compare>span{color:#58708c}

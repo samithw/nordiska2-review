@@ -1,8 +1,7 @@
-/* Underline labels without changing the existing icon animation or layout. */
+/* Decorations belong to labels, never their neighbouring icons. */
+a:has(>.action-link-label):is(:hover,:focus-visible){text-decoration:none}
+a:is(:hover,:focus-visible)>.action-link-label,
 .signal-section-link:is(:hover,:focus-visible)>span:first-child,
 .signal-service-links a:is(:hover,:focus-visible)>span,
 .global-contact a:is(:hover,:focus-visible)>span,
-a:is(.link,.btn,.footer-contact-link,.industry-detail-link):is(:hover,:focus-visible),
-.mobile-hero-slide a:is(:hover,:focus-visible),
-.explorer-support a:is(:hover,:focus-visible),
-.mega-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+a.link:not(:has(>span)):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
