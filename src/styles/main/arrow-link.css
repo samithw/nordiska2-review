@@ -5,3 +5,5 @@
 .nordiska-arrow-link:hover svg{transform:translate(2px,-2px)}
 .nordiska-arrow-link:focus-visible{outline:2px solid #2856a3;outline-offset:7px}
 @media(prefers-reduced-motion:reduce){.nordiska-arrow-circle,.nordiska-arrow-circle svg{transition:none}}
+
+.nordiska-arrow-link:is(:hover,:focus-visible)>span:first-child{text-decoration:underline;text-underline-offset:4px}

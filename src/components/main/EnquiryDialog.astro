@@ -7,7 +7,7 @@ const onContactPage = Astro.url.pathname.replace(/\/$/,'') === withBase('/contac
  <div class="enquiry-dialog-card">
   <div class="enquiry-dialog-header"><div><div class="eyebrow">Start a conversation</div><h2 id="enquiry-dialog-title">What’s your next move?</h2></div><button type="button" class="enquiry-close" data-enquiry-close aria-label="Close enquiry">×</button></div>
   <p id="enquiry-dialog-intro">Tell us what you have in mind. We can explore the right starting point together.</p>
-  <p class="enquiry-context" data-enquiry-context hidden></p>
+  <div class="enquiry-context" data-enquiry-context role="group" aria-label="Your current selections" aria-live="polite" aria-atomic="true" hidden></div>
   <div data-enquiry-slot>{!onContactPage && <EnquiryForm />}</div>
  </div>
 </dialog>

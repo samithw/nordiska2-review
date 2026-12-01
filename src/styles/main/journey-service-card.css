@@ -1,33 +1,24 @@
-.journey-service-card{display:block;background:white;border:1px solid #d9e3ed;min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
-.journey-service-card:hover{transform:translateY(-5px);border-color:#82acd0;box-shadow:0 12px 30px #17385d10}
-.journey-service-card figure{height:var(--service-card-image-height,190px);position:relative;margin:0;overflow:hidden;background:#dce7f0}
-.journey-service-card figure:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#102b5320,transparent 50%,#102b5360)}
-.journey-service-card figure img{object-fit:cover;filter:saturate(.65);transition:transform .4s}
+/* All service-card presentations share these dimensions and content. */
+.journey-service-card{--journey-blue:#2856a3;--journey-muted:#58708c;display:flex;flex-direction:column;width:100%;max-width:360px;min-width:0;container-type:inline-size;background:#fff;color:#17385d;border:1px solid #d9e3ed;transition:border-color .25s,box-shadow .25s}
+.journey-service-card:hover,.journey-service-card:focus-within{border-color:#82acd0;box-shadow:0 12px 30px #17385d10}
+.journey-service-card figure{position:relative;aspect-ratio:16/9;flex:none;margin:0;overflow:hidden;background:#dce7f0}
+.journey-service-card figure:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#102b5320,transparent 50%,#102b5340);pointer-events:none}
+.journey-service-card figure img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.65);transition:transform .4s}
 .journey-service-card:hover figure img{transform:scale(1.035)}
 .journey-service-number{position:absolute;z-index:1;left:16px;top:14px;font-size:10px;color:white;letter-spacing:.1em}
-.journey-service-arrow{position:absolute;z-index:1;right:13px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff80;color:white;font-size:23px}
-.journey-service-copy{padding:23px 21px}
-.journey-service-copy h3{font-size:23px;font-weight:500;line-height:1.2;letter-spacing:-.04em;margin-bottom:18px}
-.journey-service-copy p{font-size:12px;line-height:1.75;color:var(--journey-muted);margin-bottom:16px}
-.journey-service-copy .journey-service-when{color:var(--journey-blue);font-size:13px;line-height:1.6;margin-bottom:10px}
-.journey-service-more{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e0e8f0;padding-top:15px;font-size:10px;font-weight:600;color:var(--journey-blue)}
-.journey-service-more>span{font-size:20px;font-weight:400}
+.journey-service-copy{display:flex;flex-direction:column;flex:1;padding:clamp(14px,6cqw,20px)}
+.journey-service-copy :is(h3,h4){font-size:clamp(20px,7cqw,24px);font-weight:500;line-height:1.2;letter-spacing:-.04em;margin:0 0 12px}
+.journey-service-copy p{font-size:13px;line-height:1.75;color:var(--journey-muted);margin:0 0 16px}
+.journey-service-copy .journey-service-when{color:var(--journey-muted);font-size:clamp(12px,4.2cqw,14px);line-height:1.6;margin-bottom:16px}
+.journey-service-actions{display:grid;gap:0;margin-top:auto;border-top:1px solid #e0e8f0;padding-top:8px}
+.journey-service-actions a{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:40px;font-size:clamp(11px,3.8cqw,12px);font-weight:600;line-height:1.5;color:var(--journey-blue);text-decoration:none}
+.journey-service-link-circle{display:grid;place-items:center;width:clamp(30px,10cqw,34px);height:clamp(30px,10cqw,34px);flex:none;border:1px solid #adc8e0;border-radius:50%;transition:color .2s,background .2s,border-color .2s}
+.journey-service-link-circle svg{width:20px;height:20px}
+.journey-service-actions a:is(:hover,:focus-visible) .journey-service-link-circle{background:var(--journey-blue);border-color:var(--journey-blue);color:#fff}
+.journey-service-actions a:focus-visible{outline:2px solid var(--journey-blue);outline-offset:4px}
+.journey-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),360px));gap:24px;margin:35px 0}
+@media(prefers-reduced-motion:reduce){.journey-service-card,.journey-service-card figure img,.journey-service-link-circle{transition:none}.journey-service-card:hover figure img{transform:none}}
 
-.journey-service-card figure img{display:block;width:100%;height:100%}
-.journey-related-grid{--journey-muted:#58708c;--journey-blue:#2856a3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:35px 0}
-.journey-related-grid .journey-service-card{display:flex;flex-direction:column}
-.journey-related-grid .journey-service-copy{display:flex;flex-direction:column;flex:1}
-.journey-related-grid .journey-service-more{margin-top:auto}
-@media(max-width:1050px){.journey-service-copy{padding:18px 15px}.journey-service-copy h3{font-size:20px}.journey-service-card figure{height:155px}.journey-related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-@media(max-width:760px){.journey-service-card figure{height:140px}.journey-service-copy h3{font-size:21px}}
-@media(max-width:540px){.journey-service-card figure{height:175px}.journey-service-copy{padding:22px}.journey-service-copy h3{font-size:24px}.journey-service-copy p{font-size:13px}.journey-service-more{font-size:11px}.journey-service-copy .journey-service-when{font-size:14px}.journey-related-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.journey-service-card,.journey-service-card figure img{transition:none}.journey-service-card:hover{transform:none}}
+@media(pointer:coarse){.journey-service-actions a{min-height:44px}}
 
-/* Compact presentation uses the same card markup and content. */
-.journey-service-card-compact{--service-card-image-height:110px;--service-card-wide-min-height:150px}
-.journey-service-card-compact .journey-service-copy{padding:16px}
-.journey-service-card-compact .journey-service-copy h3{font-size:19px;line-height:1.25;margin-bottom:10px}
-.journey-service-card-compact .journey-service-copy p{font-size:12px;line-height:1.6;margin-bottom:12px}
-.journey-service-card-compact .journey-service-more{padding-top:10px;font-size:10px}
-.journey-service-card-compact .journey-service-arrow{width:28px;height:28px;font-size:20px;right:10px;bottom:10px}
-@media(max-width:540px){.journey-service-card-compact{--service-card-image-height:105px}.journey-service-card-compact .journey-service-copy{padding:16px 18px}.journey-service-card-compact .journey-service-copy h3{font-size:20px}}
+.journey-service-actions a:is(:hover,:focus-visible) .journey-service-link-label{text-decoration:underline;text-underline-offset:4px}

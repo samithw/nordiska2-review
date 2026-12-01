@@ -4,8 +4,11 @@
     "name": "Water / Wastewater Treatment",
     "benefit": "Connect advanced technology with real-world demand.",
     "body": [
-      "Connect your water or wastewater technology with relevant customers, project stakeholders and partners. Technical understanding helps bring the right solution into the right conversation.",
-      "Whether you have a technology to introduce or a project requirement to discuss, tell us where you need support."
+      "Nordiska Solutions Finland supports water and wastewater technology providers in building strong, strategic partnerships across international markets. We connect innovative solution providers with qualified EPC contractors, end-users, engineering consultants, and project developers actively seeking advanced and reliable technologies.",
+      "Our process and application specialists carefully assess technical requirements, project specifications, and performance expectations to ensure the best possible alignment between solution providers and project needs. We focus on practical compatibility — matching the right technology to the right application.",
+      "In addition, we offer advisory support during the technology selection phase, helping stakeholders evaluate options, compare solutions, and unlock the most efficient and commercially viable pathways forward.",
+      "Our goal is simple: to create high-value connections that maximize benefits for all parties involved.",
+      "Whether you are seeking a new partner for your water and wastewater solutions, or looking for a trusted technology provider for your upcoming projects, we are ready to support you."
     ],
     "applications": [
       "Water treatment",
@@ -24,15 +27,19 @@
       "go-to-market-strategy",
       "market-entry-strategy"
     ],
-    "photo": "water"
+    "photo": "water",
+    "summary": "Connect your water or wastewater technology with relevant customers, project stakeholders and partners. Technical understanding helps bring the right solution into the right conversation."
   },
   {
     "slug": "solid-waste",
     "name": "Solid Waste Treatment",
     "benefit": "Turn waste streams into sustainable value.",
     "body": [
-      "Bring recycling, sorting and material recovery technologies closer to the projects and people that need them. We connect technical understanding with practical market development.",
-      "Tell us about your waste stream, technology or target market, and we can explore the right starting point."
+      "For technology providers, international expansion starts with finding the right demand for your recycling or reuse solutions. For project developers and operators, it starts with access to suitable technology partners for waste infrastructure projects.",
+      "Nordiska Solutions connects solid waste innovators with commercial opportunities. Advanced sorting, material recovery and waste-to-value technologies need relationships with qualified buyers, EPC contractors, environmental agencies and project stakeholders.",
+      "Our approach combines market intelligence, partner identification, and hands-on business development to ensure your solutions reach the right stakeholders — including EPC contractors, environmental agencies, private operators, and investors.",
+      "Every waste stream, regulatory framework and market condition is different. We shape the discussion around your technology, application and growth objectives, connecting market intelligence with technical understanding and the practical needs of the people involved.",
+      "Whether you are expanding recycling or reuse solutions into a new market, or seeking technology partners for an upcoming project, we can help define the relevant market approach and the relationships to explore next."
     ],
     "applications": [
       "Recycling and reuse",
@@ -51,20 +58,24 @@
       "application-consultancy",
       "market-entry-strategy"
     ],
-    "photo": "waste"
+    "photo": "waste",
+    "summary": "Bring recycling, sorting and material recovery technologies closer to the projects and people that need them. We connect technical understanding with practical market development."
   },
   {
     "slug": "renewable-energy",
     "name": "Renewable Energy",
     "benefit": "Connect your energy innovation with its next opportunity.",
     "body": [
-      "Growing an international renewable energy business starts with understanding where your technology can make a difference. We bring market perspective, application understanding and commercial connections to that discussion.",
-      "Share your technology, project requirement or growth ambition. We can explore the support that fits your next step."
+      "Nordiska Solutions supports renewable energy technology providers in connecting with project developers, engineering partners and industrial customers across international markets. We bring market perspective and technical understanding to the decisions that connect innovation with commercial opportunity.",
+      "A strong technical offer needs a clear route to the people who specify, develop and operate projects. We work with your team to understand target applications, customer priorities and the relationships involved in buying and project decisions.",
+      "Market entry and re-entry advisory can help assess where to focus. Go-to-market support can then connect positioning, partner development and commercial activity, while application consulting helps bring technical requirements into the discussion.",
+      "The scope is shaped around your technology, chosen markets and available resources. Whether you are evaluating a new opportunity or developing an existing market presence, we can agree a practical starting point and the support needed for your next decision."
     ],
     "applications": [
-      "Technology and application fit",
-      "Market opportunities",
-      "Project requirements"
+      "Technology positioning and application requirements",
+      "Market readiness and opportunity assessment",
+      "Project and customer requirements",
+      "Commercial routes and partner relationships"
     ],
     "buyers": [
       "Technology providers",
@@ -77,6 +88,7 @@
       "go-to-market-strategy",
       "application-consultancy"
     ],
-    "photo": "solar"
+    "photo": "solar",
+    "summary": "Growing an international renewable energy business starts with understanding where your technology can make a difference. We bring market perspective, application understanding and commercial connections to that discussion."
   }
 ]

@@ -7,15 +7,21 @@ import '../../styles/main/journey-service-card.css';
 interface Props {
  service: typeof services[number];
  when?: string;
- copy?: string;
  number?: string;
  loading?: 'lazy' | 'eager';
  heading?: 'h3' | 'h4';
- variant?: 'default' | 'compact';
 }
-const { service, when = serviceJourneyCopy[service.slug].when, copy = serviceJourneyCopy[service.slug].copy, number, loading = 'lazy', heading: Heading = 'h3', variant = 'default' } = Astro.props;
+const { service, when = serviceJourneyCopy[service.slug].when, number, loading = 'lazy', heading: Heading = 'h3' } = Astro.props;
+const enquiryLabel = serviceJourneyCopy[service.slug].enquiryLabel;
 ---
-<a class:list={["journey-service-card", {"journey-service-card-compact": variant === "compact"}]} href={withBase(`/services/${service.slug}/`)}>
- <figure><img src={servicePhotos[service.slug]} alt="" loading={loading} width="650" height="450"/>{number && <span class="journey-service-number">{number}</span>}<span class="journey-service-arrow" aria-hidden="true">↗</span></figure>
- <div class="journey-service-copy"><Heading>{service.name}</Heading>{variant !== "compact" && <p class="journey-service-when">{when}</p>}<p>{copy}</p><span class="journey-service-more">Explore this service <span aria-hidden="true">↗</span></span></div>
-</a>
+<article class="journey-service-card">
+ <figure><img src={servicePhotos[service.slug]} alt="" loading={loading} width="640" height="360"/>{number && <span class="journey-service-number">{number}</span>}</figure>
+ <div class="journey-service-copy">
+  <Heading>{service.name}</Heading>
+  <p class="journey-service-when">{when}</p>
+  <div class="journey-service-actions">
+   <a class="journey-service-more" href={withBase(`/services/${service.slug}/`)} aria-label={`Explore this service: ${service.name}`}><span class="journey-service-link-label">Explore this service</span> <span class="journey-service-link-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+   <a class="journey-service-discuss" data-enquiry aria-haspopup="dialog" aria-controls="enquiry-dialog" title="Open enquiry form" href={withBase(`/contact/?service=${service.slug}`)} aria-label={`${enquiryLabel}: ${service.name} (opens enquiry form)`}><span class="journey-service-link-label">{enquiryLabel}</span> <span class="journey-service-link-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+  </div>
+ </div>
+</article>

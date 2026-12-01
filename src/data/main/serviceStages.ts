@@ -1,23 +1,33 @@
 export const serviceStages = [
   {
     "id": "plan",
-    "name": "Find your direction",
-    "phase": "Market insight & commercial strategy",
-    "title": "Start with a clearer direction.",
-    "copy": "Entering a new market, returning to one or ready to grow? Explore the support that fits your next commercial decision.",
-    "outcome": "A focused direction for your market ambitions.",
+    "name": "Market direction",
+    "phase": "Market Entry, Re-entry & Advisory",
+    "title": "Choose your next direction.",
+    "copy": "Understand the opportunity before deciding how to move. Assess a new market, revisit an existing one or get advice on the choices ahead.",
+    "outcome": "A clearer market focus and practical priorities for your next decision.",
     "services": [
-      "market-entry-strategy",
+      "market-entry-strategy"
+    ]
+  },
+  {
+    "id": "grow",
+    "name": "Commercial growth",
+    "phase": "Go-to-Market Strategy",
+    "title": "Turn direction into market presence.",
+    "copy": "Connect your strategy with the customers, partners and commercial activity that matter. Build a route to market with support shaped around your team.",
+    "outcome": "A coordinated commercial approach, from positioning to customer relationships.",
+    "services": [
       "go-to-market-strategy"
     ]
   },
   {
     "id": "support",
-    "name": "Build understanding",
-    "phase": "Applications & people",
-    "title": "Connect expertise with opportunity.",
-    "copy": "Bring your technology, application and people into the same conversation. Find support for the decisions and understanding that matter next.",
-    "outcome": "Clearer technical conversations and better-prepared teams.",
+    "name": "Technical capability",
+    "phase": "Application Consulting & Training",
+    "title": "Connect technology, applications and people.",
+    "copy": "Bring technical understanding into project discussions and help the people representing your technology build the knowledge they need.",
+    "outcome": "Clearer application decisions and better-prepared teams.",
     "services": [
       "application-consultancy",
       "training"

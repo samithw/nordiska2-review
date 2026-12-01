@@ -5,13 +5,18 @@
     "benefit": "Your next market. A clearer direction.",
     "audience": "For companies entering a new market, returning to a market or reviewing their international direction.",
     "body": [
-      "A new market brings questions. So does returning to a market where your priorities, partners or customers have changed. We help you understand where your technology fits and what deserves your attention next.",
-      "Bring us your ambition, your uncertainty or an opportunity you want to assess. Together, we can identify a useful starting point."
+      "Entering a new market is a strategic decision — and success begins with the right foundation.",
+      "At Nordiska Solutions, we provide comprehensive market assessments, competitive analysis, and phased entry roadmaps tailored to your technology, resources, and growth ambitions. Before operations begin, evaluation is critical. We help you understand market dynamics, customer demand, regulatory frameworks, and competitive positioning — so you can move forward with clarity and confidence.",
+      "Re-entry calls for the same care as a first entry. Customer priorities, competitive conditions and channel relationships may have changed since your last engagement. We help you review what is different, reassess your market position and identify what needs to be rebuilt or approached another way.",
+      "Our advisory support connects those market findings with your technology, available resources and commercial ambitions. We can explore alternative routes, clarify priorities and shape a phased roadmap for the decisions ahead, whether you are assessing an opportunity or reviewing an existing presence.",
+      "As your presence develops, the discussion can extend to market coverage, partner performance and opportunities for expansion. The aim is a practical direction that your team can use, with Go-to-Market Strategy support available for the commercial work that follows."
     ],
     "includes": [
-      "Market opportunity and technology fit",
-      "Entry and re-entry priorities",
-      "Commercial direction and advisory support"
+      "Market assessment and competitive analysis",
+      "Customer demand, regulatory context and technology fit",
+      "Entry and re-entry options",
+      "Review of existing market positioning and channel coverage",
+      "A phased roadmap and advisory support for key decisions"
     ],
     "related": [
       "go-to-market-strategy",
@@ -19,7 +24,13 @@
     ],
     "photo": "strategy",
     "group": "Market direction",
-    "interactive": false
+    "interactive": false,
+    "steps": [
+      "Understand your technology, previous market experience, available resources and growth objectives.",
+      "Assess demand, competitors, market changes and the routes available to your business.",
+      "Agree priorities and a phased roadmap for entry, re-entry or a renewed market approach."
+    ],
+    "supportAreas": []
   },
   {
     "slug": "go-to-market-strategy",
@@ -27,22 +38,50 @@
     "benefit": "Turn your market ambition into commercial momentum.",
     "audience": "For companies ready to connect market strategy with customers, partners and practical commercial activity.",
     "body": [
-      "You know where you want to grow. The next question is how to reach the right customers and build the relationships that move your business forward.",
-      "Our go-to-market support connects positioning, partner search and channel development with market activation. Aftersales coordination can form part of the agreed scope, keeping customer relationships connected beyond the first sale."
+      "Entering a new market requires more than ambition — it demands a clear, actionable plan.",
+      "At Nordiska Solutions, we design tailored go-to-market strategies that position your company for strong and sustainable entry into your chosen market. We work closely with you to define the optimal mode of entry, identify the right channels and partners, and establish clear budgets, timelines, and measurable KPIs.",
+      "Our recommendations are grounded in decades of real-world experience across Asia-Pacific and the Middle East. We assess your desired market positioning, analyze competitive dynamics, and evaluate channel structures and margin potential — ensuring your strategy is both commercially viable and strategically sound.",
+      "A useful go-to-market strategy also connects planning with execution. Partner search, channel development, market activation and aftersales coordination can sit within the same agreed scope, keeping the commercial approach connected as customer relationships develop.",
+      "Together, we define what your team will lead, where local partners are needed and what support will help the plan move forward. Clear priorities, responsibilities and review points give everyone a shared basis for action."
     ],
     "includes": [
-      "Market positioning and routes to customers",
-      "Partner search and channel development",
-      "Market activation and commercial follow-through",
-      "Aftersales communication and coordination"
+      "Value proposition and competitive positioning",
+      "Entry model, customer priorities and channel structure",
+      "Partner identification, evaluation and channel development",
+      "Market activation, buyer engagement and sales readiness",
+      "Budgets, responsibilities, timelines and practical KPIs",
+      "Aftersales communication and follow-up within the agreed scope"
     ],
     "related": [
       "market-entry-strategy",
       "training"
     ],
     "photo": "sales",
-    "group": "Market direction",
-    "interactive": false
+    "group": "Commercial growth",
+    "interactive": false,
+    "steps": [
+      "Translate market insight into a clear customer proposition.",
+      "Define channels, partners, responsibilities and launch resources.",
+      "Set priorities, milestones and a framework for measuring progress."
+    ],
+    "supportAreas": [
+      {
+        "title": "Partner search & channel development",
+        "copy": "Identify and assess suitable distributors, agents, EPC contractors and strategic partners. Capability, market reach and commercial alignment guide the evaluation, with introductions and activation shaped around your intended route to market."
+      },
+      {
+        "title": "Market activation & visibility",
+        "copy": "Connect positioning with targeted communication, trade exhibitions, seminars and relevant buyer engagement. Coordinated follow-up helps turn initial interest into focused commercial discussions."
+      },
+      {
+        "title": "Channel sales support",
+        "copy": "Align your team and appointed partners around product positioning, sales readiness and opportunity development. Clear communication and regular reviews help keep agreed commercial activity connected."
+      },
+      {
+        "title": "Aftersales coordination",
+        "copy": "Maintain communication between technology providers, partners and customers after a sale. Responsibilities, escalation routes and follow-up are agreed around the technology and existing service arrangements."
+      }
+    ]
   },
   {
     "slug": "application-consultancy",
@@ -50,21 +89,31 @@
     "benefit": "The right technology. The right application.",
     "audience": "For technology providers and project stakeholders considering an application or project requirement.",
     "body": [
-      "Does the technology fit the application? We bring technical understanding and commercial perspective to the conversation, alongside your specialists.",
-      "Tell us what you are trying to achieve, the conditions involved and where you need a clearer view. We can explore the right support for your next decision."
+      "A promising technology creates value when it fits the needs of a real application. We help technology providers and project stakeholders understand requirements, compare options and connect technical decisions with commercial priorities.",
+      "Working alongside your technical team, we review process needs, operating conditions and project expectations. The scope is agreed around your technology and the application, with specialist input coordinated where needed.",
+      "Application discussions can involve technology providers, project developers, EPC contractors, consultants and end users. We help connect their technical and commercial perspectives, so that the right questions reach the people responsible for answering them.",
+      "The starting point may be an early requirement, a technology comparison or a more developed project discussion. Available process information, operating expectations and practical constraints guide the review, with the next steps agreed alongside your specialists."
     ],
     "includes": [
-      "Application requirements and technology fit",
-      "Technical and commercial conversations",
-      "Support for project and technology decisions"
+      "Application and project requirement review",
+      "Technology fit and selection support",
+      "Coordination of technical and commercial stakeholders",
+      "Clear next steps for project and partner discussions",
+      "Support for discussions between providers, project teams and potential partners"
     ],
     "related": [
       "training",
       "go-to-market-strategy"
     ],
     "photo": "office",
-    "group": "Technical support",
-    "interactive": false
+    "group": "Technical capability",
+    "interactive": false,
+    "steps": [
+      "Clarify the application, requirements and available information.",
+      "Review technology fit with the responsible technical specialists.",
+      "Document considerations and coordinate the next discussion."
+    ],
+    "supportAreas": []
   },
   {
     "slug": "training",
@@ -72,21 +121,31 @@
     "benefit": "Help your people move forward with confidence.",
     "audience": "For companies preparing teams, partners or customers to understand and represent their technology.",
     "body": [
-      "People need the right understanding to explain, apply and support a technology. We can discuss training around your audience, their roles and what they need to achieve.",
-      "Content and format are agreed around your needs. Training is not limited to on-site delivery; where site-based sessions are relevant, the installation and practical requirements will guide the discussion."
+      "Effective market support starts with people who understand the technology and its value. We help prepare partners, customer teams and local personnel with practical training tailored to their roles.",
+      "Programme content and delivery are agreed with your team. Sessions can address product knowledge, application understanding, customer conversations and the coordination needed to support local operations.",
+      "Different audiences need different levels of detail. A partner introducing your technology may need a stronger understanding of its value and applications, while a customer or technical team may need a more focused discussion of requirements and responsibilities.",
+      "Content and delivery format are agreed around the audience, learning objectives and available resources. Site-based sessions can be considered where a relevant installation and practical conditions make them useful; the training offer is broader than on-site delivery alone."
     ],
     "includes": [
-      "Product and application understanding",
-      "Partner and team readiness",
-      "Training scope and format shaped around your needs"
+      "Audience and learning objective definition",
+      "Product knowledge and application understanding",
+      "Partner readiness and customer communication",
+      "Training content and format agreed with your specialists",
+      "Supporting materials and practical follow-up"
     ],
     "related": [
       "application-consultancy",
       "go-to-market-strategy"
     ],
     "photo": "people",
-    "group": "Technical support",
-    "interactive": false
+    "group": "Technical capability",
+    "interactive": false,
+    "steps": [
+      "Agree the audience, their roles, learning objectives and suitable delivery format.",
+      "Prepare the programme with your product and application specialists.",
+      "Deliver the agreed sessions and identify follow-up or further learning needs."
+    ],
+    "supportAreas": []
   },
   {
     "slug": "exploring-other-services",
@@ -98,6 +157,8 @@
     "related": [],
     "photo": "people",
     "group": "Other support",
-    "interactive": true
+    "interactive": true,
+    "steps": [],
+    "supportAreas": []
   }
 ]

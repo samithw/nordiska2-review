@@ -8,7 +8,7 @@ import photos from '../../data/photos.json';
 import { withBase } from '../../utils/paths';
 import '../../styles/main/signal-content.css';
 import '../../styles/main/industries-explorer.css';
-const summaries = Object.fromEntries(industries.map(industry=>[industry.slug,industry.body[0]]));
+const summaries = Object.fromEntries(industries.map(industry=>[industry.slug,industry.summary]));
 ---
 <Base footerInvitation={{title:'Your technology.',accent:'The right connections.',copy:'Working across sectors or unsure where your solution fits? Tell us about your technology and the markets you want to reach.'}} title="Industries we serve">
  <main id="top" class="industries-explorer-preview">

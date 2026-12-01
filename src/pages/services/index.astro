@@ -23,7 +23,7 @@ import ExploringServices from '../../components/main/ExploringServices.astro';
    {stages.map((stage,i)=><section id={stage.id} class:list={['journey-stage',{'journey-stage-reverse':i===1}]} aria-labelledby={`${stage.id}-title`}>
     <div class="journey-stop" aria-hidden="true"><span>0{i+1}</span></div>
     <div class="journey-stage-intro"><div class="eyebrow">0{i+1} / {stage.name}</div><h2 id={`${stage.id}-title`}>{stage.title}</h2><p>{stage.copy}</p><div class="journey-outcome"><span class="eyebrow">What we work towards</span><p>{stage.outcome}</p></div><span class="journey-phase">{stage.phase}</span></div>
-    <div class:list={['journey-service-grid',{'journey-service-grid-three':stage.services.length===3}]}>
+    <div class:list={['journey-service-grid',{'journey-service-grid-three':stage.services.length===3,'journey-service-grid-single':stage.services.length===1}]}>
      {stage.services.map((slug,j)=>{const service=services.find(s=>s.slug===slug)!;return <JourneyServiceCard {service} number={`0${i+1}.${j+1}`} />})}
     </div>
    </section>)}

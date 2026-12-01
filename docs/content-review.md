@@ -9,7 +9,7 @@ The user's instruction governs the implementation: preserve the approved mockup 
 - Client ODT: About, story, values, approach, market entry, go-to-market, partner search, channel sales, activation, water and solid waste copy.
 - New editorial copy: application consultancy, training, aftersales and solar; bioenergy and hydrogen adapted into distinct pages from the combined supplied draft. Deliverables and processes are proposed descriptions, requiring commercial review.
 
-The current revision presents Market Entry, Re-entry & Advisory; Go-to-Market Strategy; Application Consulting; and Training in two journey stages. Exploring Other Services opens the shared contextual enquiry form. Partner search, channel development, market activation and aftersales coordination sit within Go-to-Market Strategy. Industries are Water / Wastewater Treatment, Solid Waste Treatment and Renewable Energy. No renewable technology subcategories are listed. The production homepage uses the Cleantech Growth desktop orbit and its matching mobile photo carousel. Historical concepts and Classic pages are excluded from this repository's current source tree.
+The current revision presents Market Entry, Re-entry & Advisory; Go-to-Market Strategy; Application Consulting; and Training in three journey stages: Market direction, Commercial growth and Technical capability. Exploring Other Services opens the shared contextual enquiry form. Partner search, channel development, market activation and aftersales coordination sit within Go-to-Market Strategy. Industries are Water / Wastewater Treatment, Solid Waste Treatment and Renewable Energy. No renewable technology subcategories are listed. The production homepage uses the Cleantech Growth desktop orbit and its matching mobile photo carousel. Historical concepts and Classic pages are excluded from this repository's current source tree.
 
 ## Before launch
 
@@ -25,3 +25,5 @@ The current revision presents Market Entry, Re-entry & Advisory; Go-to-Market St
 This repository publishes independently to `https://samithw.github.io/nordiska2-review/`. The original `nordiska2` repository and deployment are preserved.
 
 Training content remains provisional pending the client’s PPT screenshot. Form field changes and a real submission endpoint remain pending. Preview deployment and shared form ownership are documented in README.md.
+
+The three-stage journey is shared by Home and Services. Full service and industry detail content is restored from the main baseline and adapted to the revised scope. Go-to-market detail includes the former partner, channel, activation and aftersales areas; Training remains broader than on-site delivery. Overview summaries remain concise.
