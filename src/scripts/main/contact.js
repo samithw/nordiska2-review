@@ -100,6 +100,7 @@ export function openEnquiry(href, trigger = null) {
  const url=new URL(href,location.href);
  applyContext(url);
  if (dialog.open) return;
+ trigger?.dispatchEvent(new CustomEvent('nordiska:enquiry-open',{bubbles:true}));
  opener=trigger?.getClientRects().length ? trigger : document.activeElement;
  previousOverflow=document.body.style.overflow;
  slot.append(form);

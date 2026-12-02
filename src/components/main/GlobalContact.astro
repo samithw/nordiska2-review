@@ -1,18 +1,33 @@
 ---
 const { compact = false, showCompany = true, variant = 'default' } = Astro.props;
-const showIcons = variant === 'footer' || variant === 'dialog';
+const phoneLabel = '+358 41 440 0345';
+const globalPhone = phoneLabel.replace(/ /g, '');
 ---
 <address class:list={['global-contact', {'global-contact-compact': compact, 'global-contact-footer': variant === 'footer', 'global-contact-dialog': variant === 'dialog'}]} aria-label="Nordiska Solutions global contact">
  {variant !== 'dialog' && <p class="global-contact-label">Global contact</p>}
  {showCompany && <p class="global-contact-name">Nordiska Solutions</p>}
- <a href="tel:+358414400345">{showIcons && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.6v2.8a2 2 0 0 1-2.2 2A19 19 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h2.8a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L8 10.3a15 15 0 0 0 5.7 5.7l1.2-1.2a2 2 0 0 1 1.8-.6l2.6.4a2 2 0 0 1 1.7 2Z"/></svg>}<span>+358 41 440 0345</span></a>
- <a href="mailto:info@nordiskasolutions.com">{showIcons && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>}<span>info@nordiskasolutions.com</span></a>
+ <a href={`tel:${globalPhone}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.6v2.8a2 2 0 0 1-2.2 2A19 19 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h2.8a2 2 0 0 1 2 1.7l.4 2.6a2 2 0 0 1-.6 1.8L8 10.3a15 15 0 0 0 5.7 5.7l1.2-1.2a2 2 0 0 1 1.8-.6l2.6.4a2 2 0 0 1 1.7 2Z"/></svg><span>{phoneLabel}</span></a>
+ <a href="mailto:info@nordiskasolutions.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>info@nordiskasolutions.com</span></a>
+ <a href={`https://wa.me/${globalPhone.slice(1)}`} aria-label={`WhatsApp ${phoneLabel}`} target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/>
+   <path d="m9.4 7.7 1.3 2.2-1 1a7.8 7.8 0 0 0 3.4 3.4l1-1 2.2 1.3c0 1.4-1 2-2.3 1.8-3.2-.5-6-3.3-6.4-6.4-.2-1.3.4-2.3 1.8-2.3Z"/>
+  </svg>
+  <span>{phoneLabel}</span>
+ </a>
+ <a href="https://www.linkedin.com/company/nordiska-solutions/" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6m4-6v6m0-3.5a2.5 2.5 0 0 1 5 0V17"/><circle cx="8" cy="7.6" r=".8" fill="currentColor" stroke="none"/>
+  </svg>
+  <span>linkedin.com/nordiska-solutions</span>
+ </a>
 </address>
 <style>
  .global-contact{font-style:normal;margin-top:32px;padding-top:25px;border-top:1px solid var(--line);color:var(--brand)}
  .global-contact-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;line-height:1.5;margin:0 0 14px;color:var(--muted)}
  .global-contact-name{font-size:18px;font-weight:500;line-height:1.5;margin:0 0 12px;color:var(--ink)}
- .global-contact a{display:block;width:fit-content;max-width:100%;font-size:18px;line-height:1.7;overflow-wrap:anywhere;margin:6px 0}
+ .global-contact a{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;font-size:18px;line-height:1.7;overflow-wrap:anywhere;margin:6px 0}
+ .global-contact a>span{min-width:0}
  .global-contact a:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
  .global-contact a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
  .global-contact-compact{margin-top:25px;padding-top:20px}
@@ -22,13 +37,11 @@ const showIcons = variant === 'footer' || variant === 'dialog';
  .global-contact-footer .global-contact-label{font:500 9px/1.5 'IBM Plex Mono',monospace;letter-spacing:.07em;color:#aebfd7;margin-bottom:14px}
  .global-contact-footer a{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.5;margin:0 0 12px;color:#f5f8fc}
  .global-contact-footer svg{width:17px;height:17px;flex-shrink:0;color:#b4cce7}
- .global-contact-footer a>span{min-width:0}
  .global-contact-footer .global-contact-label{padding-left:29px}
- .global-contact-footer a[href^="mailto:"]{font-size:17px;letter-spacing:-.015em}
- @media(max-width:760px){.global-contact-footer .global-contact-label{margin-bottom:12px}.global-contact-footer a{font-size:16px;margin-bottom:8px}.global-contact-footer a[href^="mailto:"]{font-size:16px}}
- .global-contact-dialog{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:100%;margin:0;padding:0;border:0}
- .global-contact-dialog a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:16px;font-weight:600;line-height:1.4}
- .global-contact-dialog a>span{min-width:0}
- .global-contact-dialog svg{flex:none;width:42px;height:42px;padding:9px;border:1px solid #a9c5df;border-radius:50%;background:#f8fafd}
- .global-contact-dialog a:is(:hover,:focus-visible) svg{background:var(--brand);border-color:var(--brand);color:#fff}
+ @media(max-width:760px){.global-contact-footer .global-contact-label{margin-bottom:12px}.global-contact-footer a{font-size:16px;margin-bottom:8px}}
+ .global-contact-dialog{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;max-width:100%;margin:0;padding:0;border:0}
+ @media(max-width:560px){.global-contact-dialog{grid-template-columns:minmax(0,1fr)}}
+ .global-contact-dialog a{min-height:44px;margin:0;font-size:16px;font-weight:600;line-height:1.4}
+ .global-contact:not(.global-contact-footer) svg{flex:none;width:42px;height:42px;padding:9px;border:1px solid #a9c5df;border-radius:50%;background:#f8fafd}
+ .global-contact:not(.global-contact-footer) a:is(:hover,:focus-visible) svg{background:var(--brand);border-color:var(--brand);color:#fff}
 </style>

@@ -1,4 +1,5 @@
 ---
+import CloseButton from './CloseButton.astro';
 import EnquiryForm from './EnquiryForm.astro';
 import GlobalContact from './GlobalContact.astro';
 import { withBase } from '../../utils/paths';
@@ -6,14 +7,14 @@ const onContactPage = Astro.url.pathname.replace(/\/$/,'') === withBase('/contac
 ---
 <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-dialog-title" aria-describedby="enquiry-dialog-intro">
  <div class="enquiry-dialog-card">
-  <div class="enquiry-dialog-header"><div><div class="eyebrow">Start a conversation</div><h2 id="enquiry-dialog-title">What’s your next move?</h2></div><button type="button" class="enquiry-close" data-enquiry-close aria-label="Close enquiry">×</button></div>
+  <div class="enquiry-dialog-header"><div><div class="eyebrow">Start a conversation</div><h2 id="enquiry-dialog-title">What’s your next move?</h2></div><CloseButton data-enquiry-close aria-label="Close enquiry" /></div>
   <p id="enquiry-dialog-intro">Tell us what you have in mind. We can explore the right starting point together.</p>
   <div class="enquiry-context" data-enquiry-context role="group" aria-label="Your current selections" aria-live="polite" aria-atomic="true" hidden></div>
   <div data-enquiry-slot>{!onContactPage && <EnquiryForm />}</div>
   <section class="enquiry-direct-contact" aria-labelledby="enquiry-direct-contact-title">
    <div>
     <h3 id="enquiry-direct-contact-title">Prefer a direct conversation?</h3>
-    <p>Get in touch with our team by email or phone.</p>
+    <p>Call, email or message us on WhatsApp.</p>
    </div>
    <GlobalContact variant="dialog" showCompany={false} />
   </section>

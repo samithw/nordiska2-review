@@ -12,7 +12,20 @@ const menus = {
   mobile: {title:'Explore Nordiska',copy:'Connecting technology with global opportunity.',links:[['Home','/'],['Who we are','/about/'],['What we do','/services/'],['Industries we serve','/industries/'],['Our locations','/locations/'],['Contact us','/contact/']],feature:['Explore our presence →','/locations/']}
 };
 let opener = null, key = null;
+const menu = $('#mega');
+const navigationStatus = $('#menu-navigation-status');
+let pendingLink = null;
+let navigationTimer;
+
+function clearPendingNavigation(){
+  clearTimeout(navigationTimer);
+  pendingLink?.removeAttribute('data-menu-pending');
+  pendingLink = null;
+  navigationStatus.textContent = '';
+}
+
 function closeMenu(){
+  clearPendingNavigation();
   if($('#mega').hidden)return;
   $('#mega').hidden=true; document.body.classList.remove('menu-open');document.body.style.overflow='';
   $('main').inert=false;$('footer').inert=false;
@@ -21,6 +34,7 @@ function closeMenu(){
 }
 function openMenu(next,button){
   if(key===next){closeMenu();return;}
+  clearPendingNavigation();
   key=next;opener=button;const m=menus[next];
   $('#menu-title').textContent=m.title;$('#menu-copy').textContent=m.copy;
   $('#menu-links').replaceChildren(...m.links.map(([label,href])=>{
@@ -57,7 +71,30 @@ export function bindMenuButtons(root=document){
 }
 bindMenuButtons();
 $('.mega-close').addEventListener('click',closeMenu);
-$('#mega').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+menu.addEventListener('click',event=>{
+  const link = event.target.closest('a[href]');
+  if(!link || event.defaultPrevented || event.button!==0 ||
+    event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+    link.hasAttribute('download') || (link.target && link.target!=='_self')) return;
+
+  const destination = new URL(link.href);
+  const current = new URL(location.href);
+  if(destination.origin===current.origin && destination.pathname===current.pathname &&
+    destination.search===current.search && destination.href.includes('#')){
+    closeMenu();
+    return;
+  }
+
+  clearPendingNavigation();
+  pendingLink = link;
+  link.setAttribute('data-menu-pending','');
+  link.after(navigationStatus);
+  navigationTimer = setTimeout(()=>{navigationStatus.textContent = 'Opening page…';},400);
+});
+menu.addEventListener('nordiska:enquiry-open',closeMenu);
+window.addEventListener('pageshow',event=>{
+  if(event.persisted && pendingLink) closeMenu();
+});
 document.addEventListener('keydown',e=>{
   if($('#mega').hidden)return;
   if(e.key==='Escape')closeMenu();

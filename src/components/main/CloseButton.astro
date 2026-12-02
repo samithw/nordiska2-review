@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'button'> & { 'aria-label': string };
+const { class: className, ...attributes } = Astro.props;
+---
+<button type="button" {...attributes} class:list={['close-button', className]}>
+ <span aria-hidden="true"></span>
+</button>
+
+<style>
+ .close-button{
+  flex-shrink:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--accent);
+  background:var(--close-background,#214272);color:var(--close-color,#f5f8fc);
+  transition:background-color .18s ease,color .18s ease
+ }
+ .close-button span{display:grid;place-items:center}
+ .close-button span::before,.close-button span::after{
+  content:'';grid-area:1/1;width:17px;height:1.5px;background:currentColor
+ }
+ .close-button span::before{transform:rotate(45deg)}
+ .close-button span::after{transform:rotate(-45deg)}
+ .close-button:is(:hover,:focus-visible){
+  background:var(--close-hover-background,var(--accent));color:var(--close-hover-color,var(--night))
+ }
+ .close-button:focus-visible{outline:2px solid var(--close-focus-color,var(--accent));outline-offset:3px}
+ @media(prefers-reduced-motion:reduce){.close-button{transition:none}}
+</style>
