@@ -169,7 +169,7 @@ refinements.textContent=arrowLinkStyles+`
 .panel-signal .nordiska-arrow-circle{width:42px;height:42px}
 .panel-signal .nordiska-arrow-circle svg{width:27px;height:27px}
 .card-caption{right:var(--inset,30px);max-width:none}
-.card-caption h2{max-width:none}
+:host([theme=signal]) .card-caption h2{max-width:none;letter-spacing:-.025em}
 .card-caption .headline>span{display:block;white-space:nowrap}
 .teaser{display:none!important}
 
@@ -184,8 +184,8 @@ refinements.textContent=arrowLinkStyles+`
 .card-arrow{display:none}
 .highlight-note{position:absolute;z-index:6;right:4.5%;bottom:17%;width:29%;max-width:380px;padding:26px 28px;background:#ffffffed;color:#112f50;border-top:3px solid #2856a3;opacity:var(--intro,1)}
 .highlight-note-label{margin:0 0 16px;color:#2856a3;font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
-.highlight-note-copy{font-size:clamp(17px,1.4cqw,22px);line-height:1.4;letter-spacing:-.035em;margin:0 0 24px}
-.highlight-note .nordiska-arrow-link{font-size:12px;gap:18px;justify-content:space-between;width:100%}
+.highlight-note-copy{font-size:clamp(17px,1.4cqw,22px);line-height:1.4;letter-spacing:normal;margin:0 0 24px}
+.highlight-note .nordiska-arrow-link{font-size:12px;gap:18px}
 .highlight-note .nordiska-arrow-circle{width:34px;height:34px}
 .highlight-note .nordiska-arrow-circle svg{width:20px;height:20px}
 .nav{left:5%!important;width:27%!important;display:flex!important;gap:10px!important;bottom:6%!important}

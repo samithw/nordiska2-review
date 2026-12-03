@@ -1,0 +1,123 @@
+---
+import Header from '../../components/main/Header.astro';
+import '../../styles/main/approved.css';
+import '../../styles/main/link-interactions.css';
+import '../../styles/main/site.css';
+
+export function getStaticPaths() {
+ return import.meta.env.DEV ? [{ params: { comparison: 'navigation' } }] : [];
+}
+
+const options = [
+ { key: 'slashes', title: 'Nordiska strokes', note: 'Two diagonal strokes echo the Nordiska logo.' },
+ { key: 'orbit', title: 'Orbit marker', note: 'A tilted orbit and its blue node echo the homepage hero.' },
+ { key: 'journey', title: 'Journey path', note: 'A stepped line leads to a stop, drawing on the services journey.' },
+ { key: 'corners', title: 'Cut corners', note: 'Two opposing corners frame the label at the angle of the logo strokes.' },
+];
+const pages = [
+ ['home', 'Home'],
+ ['about', 'Who We Are'],
+ ['services', 'What We Do'],
+ ['industries', 'Industries We Serve'],
+ ['locations', 'Our Locations'],
+ ['contact', 'Contact us'],
+];
+---
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Navigation indicator preview | Nordiska Solutions</title>
+ </head>
+ <body class="main-site">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+   <defs><filter id="brand-blue" color-interpolation-filters="sRGB"><feFlood flood-color="#2856a3"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>
+  </svg>
+  <main class="comparison wrap">
+   <div class="intro">
+    <div>
+     <h1>Current page indicators</h1>
+     <p>Choose a page to compare its active state across all four options.</p>
+    </div>
+    <label for="preview-page">Current page
+     <select id="preview-page">
+      {pages.map(([key, label]) => <option value={key} selected={key === 'locations'}>{label}</option>)}
+     </select>
+    </label>
+   </div>
+   {options.map(({ key, title, note }) => (
+    <section class="option" aria-labelledby={`option-${key}`}>
+     <div class="option-label">
+      <h2 id={`option-${key}`}>{title}</h2>
+      <p>{note}</p>
+     </div>
+     <div class="header-scroll">
+      <div class="header-sample" data-indicator={key}><Header /></div>
+     </div>
+    </section>
+   ))}
+  </main>
+ </body>
+</html>
+
+<script>
+ const select = document.querySelector<HTMLSelectElement>('#preview-page')!;
+ const items = [...document.querySelectorAll<HTMLElement>('.header-sample .nav > :is(a,button)')];
+ const pageFor = (item: HTMLElement) => item.dataset.menu ?? (item.classList.contains('nav-contact') ? 'contact' : 'home');
+
+ function updateSamples() {
+  for (const item of items) {
+   if (pageFor(item) === select.value) {
+    item.setAttribute('aria-current', item.tagName === 'A' ? 'page' : 'location');
+   } else {
+    item.removeAttribute('aria-current');
+   }
+  }
+ }
+
+ select.addEventListener('change', updateSamples);
+ for (const item of items) {
+  item.addEventListener('click', event => {
+   event.preventDefault();
+   select.value = pageFor(item);
+   updateSamples();
+  });
+ }
+ updateSamples();
+</script>
+
+<style>
+ .comparison{padding-block:32px 40px}
+ .intro{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:24px}
+ .intro h1{margin:0;color:var(--night);font-size:clamp(34px,4vw,58px);font-weight:500;letter-spacing:-.055em;line-height:1.1}
+ .intro p,.option-label p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+ .intro p{margin-top:12px}
+ .intro label{display:grid;gap:6px;color:var(--night);font-size:13px;font-weight:700}
+ .intro select{min-width:190px;min-height:44px;padding:8px 12px;border:1px solid #a9c5df;border-radius:0;background:#fff;color:var(--night)}
+ .intro select:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+ .option + .option{margin-top:16px}
+ .option-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-bottom:7px}
+ .option-label h2{margin:0;color:var(--night);font-size:17px;font-weight:700;letter-spacing:-.015em}
+ .header-scroll{overflow-x:auto;border:1px solid var(--line)}
+ .header-sample :global(header){position:relative;top:auto;border-bottom:0}
+ .header-sample:not([data-indicator="slashes"]) :global(.nav [aria-current]){text-decoration:none}
+ .header-sample:not([data-indicator="slashes"]) :global(.nav-current-strokes){display:none}
+ .header-sample:not([data-indicator="slashes"]) :global(.nav [aria-current]::before),
+ .header-sample:not([data-indicator="slashes"]) :global(.nav [aria-current]::after){content:"";position:absolute;pointer-events:none}
+ [data-indicator="orbit"] :global(.nav [aria-current]::before){inset:8px -10px;border:1px solid #8db2d6;border-bottom-color:var(--brand);border-radius:50%;rotate:-8deg}
+ [data-indicator="orbit"] :global(.nav [aria-current]::after){right:1px;bottom:11px;width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--paper)}
+ [data-indicator="journey"] :global(.nav [aria-current]::before){left:0;right:0;bottom:3px;height:12px;background:var(--brand);clip-path:polygon(0 67%,29% 67%,40% 17%,85% 17%,85% 34%,42% 34%,31% 84%,0 84%)}
+ [data-indicator="journey"] :global(.nav [aria-current]::after){left:calc(85% - 3px);bottom:9px;width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--paper)}
+ [data-indicator="corners"] :global(.nav [aria-current]::before),
+ [data-indicator="corners"] :global(.nav [aria-current]::after){width:18px;height:14px;background:var(--brand);clip-path:polygon(0 46%,47% 0,100% 0,100% 14%,53% 14%,11% 55%,11% 100%,0 100%)}
+ [data-indicator="corners"] :global(.nav [aria-current]::before){top:7px;left:-9px}
+ [data-indicator="corners"] :global(.nav [aria-current]::after){bottom:6px;right:-9px;rotate:180deg}
+ @media(max-width:1050px){
+  .header-sample{min-width:860px}
+  .header-sample :global(.nav){display:flex}
+  .header-sample :global(.mobile-menu){display:none}
+  .header-sample :global(.brand){left:auto;right:var(--pad)}
+ }
+</style>

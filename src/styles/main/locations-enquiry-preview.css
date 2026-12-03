@@ -1,0 +1,3 @@
+.presence-review{background:#f8fafd;border-bottom:1px solid #bdcee2;font-size:12px;color:#58708c}
+.presence-review>.wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;padding-block:10px}
+.presence-review a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}

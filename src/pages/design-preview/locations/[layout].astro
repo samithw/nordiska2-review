@@ -1,0 +1,9 @@
+---
+import LocationsPage from '../../../components/main/LocationsPage.astro';
+import '../../../styles/main/locations-enquiry-preview.css';
+
+export function getStaticPaths() {
+ return import.meta.env.DEV ? [{ params: { layout: 'enquiries' } }] : [];
+}
+---
+<LocationsPage enquiryPreview />
